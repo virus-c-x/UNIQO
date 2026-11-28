@@ -1,3 +1,4 @@
+
 name: Deploy UNIQO to GitHub Pages
 
 on:
@@ -26,14 +27,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Build production bundle for GitHub Pages
         env:
-          VITE_BASE_PATH: /VIRUS-/
+          VITE_BASE_PATH: /UNIQO/
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
