@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNIQO — Exclusive One-of-One Website Design Studio</title>
+    <meta
+      name="description"
+      content="Exclusive One-of-One website design studio offering limited ready-made editions and bespoke custom websites."
+    />
+    <meta property="og:title" content="UNIQO — Exclusive One-of-One Website Design Studio" />
+    <meta
+      property="og:description"
+      content="Exclusive One-of-One website design studio offering limited ready-made editions and bespoke custom websites."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/brand/uniqo-favicon.png" />
+    <script>
+      // Restore clean SPA URL redirected from public/404.html on GitHub Pages
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var p = params.get('p');
+        if (p) {
+          var cleanBase = window.location.pathname.replace(/\/$/, '');
+          var decoded = p.startsWith('/') ? p : '/' + p;
+          window.history.replaceState(null, '', cleanBase + decoded);
+        }
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="image"
+      href="/brand/uniqo-logo.webp"
+      type="image/webp"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/src/assets/images/hero_studio_glass_1795877624082.webp"
+      type="image/webp"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      />
+    </noscript>
+  </head>
+  <body class="bg-white text-[#111115] antialiased selection:bg-[#EDE9FE] selection:text-[#4C1D95]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

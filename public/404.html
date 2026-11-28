@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>UNIQO</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var parts = l.pathname.split('/').filter(Boolean);
+        // If hosted on GitHub Pages project site (/VIRUS-/...), keep 1 segment as repo base
+        var keepSegments = l.hostname.endsWith('.github.io') && parts.length > 0 ? 1 : 0;
+        var base = '/' + parts.slice(0, keepSegments).join('/') + (keepSegments ? '/' : '');
+        var route = '/' + parts.slice(keepSegments).join('/');
+        var search = l.search ? l.search.slice(1) : '';
+        var hash = l.hash || '';
+        var redirect =
+          l.protocol +
+          '//' +
+          l.host +
+          base +
+          '?p=' +
+          encodeURIComponent(route + (search ? '?' + search : '') + hash);
+        l.replace(redirect);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
