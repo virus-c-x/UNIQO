@@ -128,7 +128,7 @@ export const Header: React.FC = memo(() => {
             <Link
               to="/"
               aria-label="UNIQO Home"
-              className="relative z-10 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D28D9]"
+              className="relative z-10 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111115]"
             >
               <UniqoLogo animated={false} />
             </Link>
@@ -141,16 +141,16 @@ export const Header: React.FC = memo(() => {
                     key={item.to}
                     to={item.to}
                     aria-current={active ? 'page' : undefined}
-                    className={`relative py-1 text-[13px] lg:text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D28D9] ${
+                    className={`relative py-1 text-[13px] lg:text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111115] ${
                       isScrolled ? 'optical-text-crisp ' : ''
                     }${
-                      active ? 'text-[#5B21B6]' : 'text-[#27272F] hover:text-[#111115]'
+                      active ? 'text-[#111115]' : 'text-[#52525E] hover:text-[#111115]'
                     }`}
                   >
                     {item.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#6D28D9] transition-transform duration-200 origin-left ${
+                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#111115] transition-transform duration-200 origin-left ${
                         active ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />
@@ -162,9 +162,9 @@ export const Header: React.FC = memo(() => {
             <div className="relative z-10 flex items-center gap-3 shrink-0">
               <Link
                 to="/custom"
-                className="hidden md:inline-flex items-center justify-center rounded-xl bg-[#6D28D9] px-3.5 lg:px-4 py-2 text-[13px] font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#5B21B6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+                className="hidden md:inline-flex items-center justify-center rounded-xl bg-[#111115] px-3.5 lg:px-4 py-2 text-[13px] font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#27272F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
               >
-                Create Your Website
+                Create Your Link Page
               </Link>
 
               <button
@@ -173,7 +173,7 @@ export const Header: React.FC = memo(() => {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-navigation-overlay"
                 aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#111115] transition-colors duration-150 hover:bg-[#F5F3FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+                className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#111115] transition-colors duration-150 hover:bg-[#F4F4F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
               >
                 {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -188,7 +188,7 @@ export const Header: React.FC = memo(() => {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation menu"
-          className={`fixed inset-0 z-[70] md:hidden flex flex-col bg-[#FCFBFE]/[0.97] optical-refraction-field transition-opacity duration-200 ease-out ${
+          className={`fixed inset-0 z-[70] md:hidden flex flex-col bg-[#FAFAFB]/[0.98] optical-refraction-field transition-opacity duration-200 ease-out ${
             menuVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >
@@ -197,7 +197,7 @@ export const Header: React.FC = memo(() => {
               to="/"
               onClick={closeMenu}
               aria-label="UNIQO Home"
-              className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D28D9]"
+              className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111115]"
             >
               <UniqoLogo animated={false} />
             </Link>
@@ -206,7 +206,7 @@ export const Header: React.FC = memo(() => {
               type="button"
               onClick={closeMenu}
               aria-label="Close navigation menu"
-              className="optical-glass-button inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#111115] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+              className="optical-glass-button inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#111115] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -232,13 +232,13 @@ export const Header: React.FC = memo(() => {
                         aria-current={active ? 'page' : undefined}
                         className={`flex min-h-[52px] items-center justify-between rounded-2xl px-4 py-3 text-[16px] font-medium transition-colors duration-150 ${
                           active
-                            ? 'bg-[#EDE9FE] text-[#4C1D95]'
+                            ? 'bg-[#111115] text-white'
                             : 'text-[#18181F] hover:bg-white/80'
                         }`}
                       >
                         <span>{item.label}</span>
                         {active ? (
-                          <span className="h-2 w-2 rotate-45 bg-[#6D28D9]" aria-hidden="true" />
+                          <span className="h-2 w-2 rotate-45 bg-white" aria-hidden="true" />
                         ) : (
                           <ArrowUpRight className="h-4 w-4 text-[#71717D]" aria-hidden="true" />
                         )}
@@ -253,9 +253,9 @@ export const Header: React.FC = memo(() => {
               <Link
                 to="/custom"
                 onClick={closeMenu}
-                className="flex min-h-[50px] w-full items-center justify-center rounded-2xl bg-[#6D28D9] px-6 py-3 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-[#5B21B6]"
+                className="flex min-h-[50px] w-full items-center justify-center rounded-2xl bg-[#111115] px-6 py-3 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-[#27272F]"
               >
-                Create Your Website
+                Create Your Link Page
               </Link>
               <p className="text-center text-[12px] text-[#71717D]">
                 {settings.studioName || 'UNIQO'} Studio · {settings.footerTagline}

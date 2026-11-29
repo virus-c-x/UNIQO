@@ -24,7 +24,7 @@ export const LimitedPage: React.FC = () => {
         setDesigns(list);
       })
       .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Unable to load limited editions.');
+        setError(err instanceof Error ? err.message : 'Unable to load limited profile editions.');
       })
       .finally(() => {
         setLoading(false);
@@ -51,15 +51,15 @@ export const LimitedPage: React.FC = () => {
       <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
         <div className="flex flex-col gap-6 border-b border-[#111115]/[0.07] pb-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-medium text-[#6D28D9]">Limited Collection</p>
+            <p className="text-[13px] font-medium text-[#52525E]">Limited Collection</p>
             <h1
               className="mt-2 font-display font-semibold tracking-[-0.03em] text-[#111115] leading-[1.08]"
               style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
             >
-              Exclusive One-of-One website editions
+              One-of-One Link-in-Bio &amp; Profile Editions
             </h1>
             <p className="mt-3 text-[15px] leading-relaxed text-[#454552]">
-              Each ready-made website is acquired by a single client only. Once purchased, its status changes to Sold and it is permanently withdrawn from sale.
+              Each ready-made digital profile edition is sold to a single owner only. Once acquired, its status switches to Sold and it is permanently retired from sale.
             </p>
           </div>
 
@@ -85,13 +85,17 @@ export const LimitedPage: React.FC = () => {
                   aria-pressed={active}
                   className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 ${
                     active
-                      ? 'optical-glass-button text-[#4C1D95]'
+                      ? 'bg-[#111115] text-white'
                       : 'text-[#52525E] hover:text-[#111115]'
                   }`}
                 >
                   {tab}
                   {!loading && !error ? (
-                    <span className="ml-1.5 font-mono text-[11px] tabular-nums text-[#71717D]">
+                    <span
+                      className={`ml-1.5 font-mono text-[11px] tabular-nums ${
+                        active ? 'text-[#D4D4D8]' : 'text-[#71717D]'
+                      }`}
+                    >
                       {count}
                     </span>
                   ) : null}
@@ -112,13 +116,13 @@ export const LimitedPage: React.FC = () => {
         {!loading && error && (
           <div className="optical-glass-surface mt-10 rounded-2xl p-10 text-center">
             <p className="font-display text-[18px] font-semibold text-[#111115]">
-              Unable to load editions
+              Unable to load profile editions
             </p>
             <p className="mt-1.5 text-[14px] text-[#52525E]">{error}</p>
             <button
               type="button"
               onClick={() => loadCatalog(true)}
-              className="mt-5 inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#6D28D9] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#5B21B6]"
+              className="mt-5 inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#27272F]"
             >
               Try Again
             </button>
@@ -131,7 +135,7 @@ export const LimitedPage: React.FC = () => {
               No {filter !== 'All' ? filter.toLowerCase() : ''} editions found
             </p>
             <p className="mt-2 text-[14px] text-[#52525E]">
-              Every available One-of-One design has found an owner, or adjust your filter to view archived editions.
+              Every available One-of-One Link-in-Bio edition has found an owner, or adjust your filter to inspect archived releases.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               {filter !== 'All' && (
@@ -145,9 +149,9 @@ export const LimitedPage: React.FC = () => {
               )}
               <Link
                 to="/custom"
-                className="inline-flex min-h-[42px] items-center rounded-xl bg-[#6D28D9] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#5B21B6]"
+                className="inline-flex min-h-[42px] items-center rounded-xl bg-[#111115] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#27272F]"
               >
-                Request Custom Website
+                Request Custom Link-in-Bio
               </Link>
             </div>
           </div>

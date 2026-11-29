@@ -20,14 +20,14 @@ export const DesignCard: React.FC<DesignCardProps> = memo(({ design }) => {
       <div>
         <Link
           to={`/limited/${design.slug}`}
-          className="block overflow-hidden rounded-xl bg-[#F5F3FF] aspect-[4/3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+          className="block overflow-hidden rounded-xl bg-[#F4F4F6] aspect-[4/3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
         >
           {!imgError && resolvedSrc ? (
             <picture>
               {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
               <img
                 src={resolvedSrc}
-                alt={`${design.name} website edition preview`}
+                alt={`${design.name} Link-in-Bio edition preview`}
                 width={900}
                 height={672}
                 loading="lazy"
@@ -35,13 +35,13 @@ export const DesignCard: React.FC<DesignCardProps> = memo(({ design }) => {
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
                 className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] ${
-                  isSold ? 'opacity-80 grayscale-[20%]' : ''
+                  isSold ? 'opacity-75 grayscale' : ''
                 }`}
               />
             </picture>
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F5F3FF] to-[#EDE9FE] p-6 text-center">
-              <span className="font-mono text-xs text-[#6D28D9]">Edition {design.editionNumber}</span>
+            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#FAFAFB] to-[#E4E4E7] p-6 text-center">
+              <span className="font-mono text-xs text-[#52525E]">Edition {design.editionNumber}</span>
               <span className="mt-1 font-display text-lg font-semibold text-[#111115]">
                 {design.name}
               </span>
@@ -60,13 +60,13 @@ export const DesignCard: React.FC<DesignCardProps> = memo(({ design }) => {
 
           <span
             className={`inline-flex items-center gap-1.5 font-medium whitespace-nowrap ${
-              isSold ? 'text-[#71717D]' : 'text-[#5B21B6]'
+              isSold ? 'text-[#71717D]' : 'text-[#111115]'
             }`}
           >
             <span
               aria-hidden="true"
               className={`h-1.5 w-1.5 rotate-45 ${
-                isSold ? 'bg-[#A1A1AA]' : 'bg-[#6D28D9]'
+                isSold ? 'bg-[#A1A1AA]' : 'bg-[#111115]'
               }`}
             />
             {design.status}
@@ -76,7 +76,7 @@ export const DesignCard: React.FC<DesignCardProps> = memo(({ design }) => {
         <h3 className="mt-2 font-display text-[20px] font-semibold tracking-[-0.02em] text-[#111115]">
           <Link
             to={`/limited/${design.slug}`}
-            className="hover:text-[#5B21B6] transition-colors focus-visible:outline-none focus-visible:underline"
+            className="hover:text-[#52525E] transition-colors focus-visible:outline-none focus-visible:underline"
           >
             {design.name}
           </Link>
@@ -97,7 +97,7 @@ export const DesignCard: React.FC<DesignCardProps> = memo(({ design }) => {
 
         <Link
           to={`/limited/${design.slug}`}
-          className="optical-glass-button inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-medium text-[#111115] whitespace-nowrap shrink-0 hover:text-[#4C1D95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+          className="optical-glass-button inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-medium text-[#111115] whitespace-nowrap shrink-0 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
         >
           <span>View Details</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

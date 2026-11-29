@@ -82,7 +82,7 @@ export const SettingsContentPanel: React.FC = () => {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#5B21B6] disabled:opacity-60"
+          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#27272F] disabled:opacity-60"
         >
           <Save className="h-4 w-4" aria-hidden="true" />
           <span>{saving ? 'Saving…' : 'Save Changes'}</span>
@@ -110,7 +110,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.studioName}
               onChange={(e) => updateField('studioName', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
 
@@ -120,7 +120,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.metaTitle}
               onChange={(e) => updateField('metaTitle', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
         </div>
@@ -131,7 +131,7 @@ export const SettingsContentPanel: React.FC = () => {
             rows={2}
             value={draft.metaDescription}
             onChange={(e) => updateField('metaDescription', e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+            className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
           />
         </div>
 
@@ -143,7 +143,7 @@ export const SettingsContentPanel: React.FC = () => {
                 type="text"
                 value={draft.logoUrl}
                 onChange={(e) => updateField('logoUrl', e.target.value)}
-                className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+                className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#111115]"
               />
               <InlineMediaUploadButton
                 kind="logo"
@@ -168,7 +168,7 @@ export const SettingsContentPanel: React.FC = () => {
                 type="text"
                 value={draft.faviconUrl}
                 onChange={(e) => updateField('faviconUrl', e.target.value)}
-                className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+                className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#111115]"
               />
               <InlineMediaUploadButton
                 kind="favicon"
@@ -193,7 +193,7 @@ export const SettingsContentPanel: React.FC = () => {
                 type="text"
                 value={draft.heroBannerUrl}
                 onChange={(e) => updateField('heroBannerUrl', e.target.value)}
-                className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+                className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#111115]"
               />
               <InlineMediaUploadButton
                 kind="banner"
@@ -224,7 +224,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.heroBadge}
               onChange={(e) => updateField('heroBadge', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
 
@@ -234,7 +234,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.heroHeadline}
               onChange={(e) => updateField('heroHeadline', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
         </div>
@@ -245,7 +245,7 @@ export const SettingsContentPanel: React.FC = () => {
             rows={2}
             value={draft.heroDescription}
             onChange={(e) => updateField('heroDescription', e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+            className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
           />
         </div>
 
@@ -256,7 +256,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.heroCaptionKicker}
               onChange={(e) => updateField('heroCaptionKicker', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -265,7 +265,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.heroCaptionText}
               onChange={(e) => updateField('heroCaptionText', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -274,7 +274,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.featuredKicker}
               onChange={(e) => updateField('featuredKicker', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -283,7 +283,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.featuredHeading}
               onChange={(e) => updateField('featuredHeading', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
         </div>
@@ -296,7 +296,7 @@ export const SettingsContentPanel: React.FC = () => {
           <button
             type="button"
             onClick={addPillar}
-            className="optical-glass-button inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#5B21B6]"
+            className="optical-glass-button inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#111115]"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Add Pillar</span>
@@ -310,7 +310,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.aboutKicker}
               onChange={(e) => updateField('aboutKicker', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -319,7 +319,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.aboutHeadline}
               onChange={(e) => updateField('aboutHeadline', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
         </div>
@@ -335,7 +335,7 @@ export const SettingsContentPanel: React.FC = () => {
             rows={3}
             value={draft.aboutIntro}
             onChange={(e) => updateField('aboutIntro', e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+            className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
           />
         </div>
 
@@ -351,7 +351,7 @@ export const SettingsContentPanel: React.FC = () => {
                   type="text"
                   value={pillar.number}
                   onChange={(e) => updatePillar(idx, { number: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#111115]/[0.12] px-2.5 py-1.5 text-[13px] outline-none focus:border-[#6D28D9]"
+                  className="mt-1 w-full rounded-lg border border-[#111115]/[0.12] px-2.5 py-1.5 text-[13px] outline-none focus:border-[#111115]"
                 />
               </div>
               <div className="sm:col-span-4">
@@ -360,7 +360,7 @@ export const SettingsContentPanel: React.FC = () => {
                   type="text"
                   value={pillar.title}
                   onChange={(e) => updatePillar(idx, { title: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#111115]/[0.12] px-2.5 py-1.5 text-[13px] outline-none focus:border-[#6D28D9]"
+                  className="mt-1 w-full rounded-lg border border-[#111115]/[0.12] px-2.5 py-1.5 text-[13px] outline-none focus:border-[#111115]"
                 />
               </div>
               <div className="sm:col-span-5">
@@ -369,7 +369,7 @@ export const SettingsContentPanel: React.FC = () => {
                   type="text"
                   value={pillar.description}
                   onChange={(e) => updatePillar(idx, { description: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#111115]/[0.12] px-2.5 py-1.5 text-[13px] outline-none focus:border-[#6D28D9]"
+                  className="mt-1 w-full rounded-lg border border-[#111115]/[0.12] px-2.5 py-1.5 text-[13px] outline-none focus:border-[#111115]"
                 />
               </div>
               <div className="flex items-end justify-end sm:col-span-1">
@@ -401,7 +401,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.contactHeadline}
               onChange={(e) => updateField('contactHeadline', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -410,7 +410,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.contactIntro}
               onChange={(e) => updateField('contactIntro', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -419,7 +419,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.whatsappDisplay}
               onChange={(e) => updateField('whatsappDisplay', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -428,7 +428,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="url"
               value={draft.whatsappUrl}
               onChange={(e) => updateField('whatsappUrl', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -437,7 +437,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.instagramHandle}
               onChange={(e) => updateField('instagramHandle', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -446,7 +446,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="url"
               value={draft.instagramUrl}
               onChange={(e) => updateField('instagramUrl', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div className="md:col-span-2">
@@ -455,7 +455,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="url"
               value={draft.githubUrl}
               onChange={(e) => updateField('githubUrl', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
         </div>
@@ -486,7 +486,7 @@ export const SettingsContentPanel: React.FC = () => {
                 onChange={(e) =>
                   updateField('navLabels', { ...draft.navLabels, [key]: e.target.value })
                 }
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#111115]"
               />
             </div>
           ))}
@@ -499,7 +499,7 @@ export const SettingsContentPanel: React.FC = () => {
               rows={2}
               value={draft.footerDescription}
               onChange={(e) => updateField('footerDescription', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -508,7 +508,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.footerCopyright}
               onChange={(e) => updateField('footerCopyright', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
           <div>
@@ -517,7 +517,7 @@ export const SettingsContentPanel: React.FC = () => {
               type="text"
               value={draft.footerTagline}
               onChange={(e) => updateField('footerTagline', e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
         </div>

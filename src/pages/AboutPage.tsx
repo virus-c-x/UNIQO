@@ -65,7 +65,7 @@ export const AboutPage: React.FC = () => {
     <div className="optical-refraction-field bg-white">
       <div className="mx-auto max-w-[920px] px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
         <div className="border-b border-[#111115]/[0.07] pb-10">
-          <p className="text-[13px] font-medium text-[#6D28D9]">{settings.aboutKicker}</p>
+          <p className="text-[13px] font-medium text-[#52525E]">{settings.aboutKicker}</p>
           <h1
             className="mt-2 font-display font-semibold tracking-[-0.03em] text-[#111115] leading-[1.08]"
             style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
@@ -80,7 +80,7 @@ export const AboutPage: React.FC = () => {
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {settings.aboutPillars.map((pillar) => (
             <div key={`${pillar.number}-${pillar.title}`} className="optical-glass-surface rounded-2xl p-6">
-              <p className="font-mono text-[12px] text-[#6D28D9]">{pillar.number}</p>
+              <p className="font-mono text-[12px] text-[#71717D]">{pillar.number}</p>
               <h2 className="mt-2 font-display text-[20px] font-semibold text-[#111115]">
                 {pillar.title}
               </h2>
@@ -94,16 +94,16 @@ export const AboutPage: React.FC = () => {
         <div className="mt-14 flex flex-wrap items-center gap-3.5 border-t border-[#111115]/[0.07] pt-10">
           <Link
             to="/limited"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#5B21B6]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#27272F]"
           >
-            <span>Explore Limited</span>
+            <span>Explore Profile Editions</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             to="/custom"
-            className="optical-glass-button inline-flex min-h-[44px] items-center rounded-xl px-5 py-2.5 text-[14px] font-medium text-[#111115] hover:text-[#4C1D95]"
+            className="optical-glass-button inline-flex min-h-[44px] items-center rounded-xl px-5 py-2.5 text-[14px] font-medium text-[#111115] hover:text-black"
           >
-            Start a Custom Brief
+            Commission a Link Page
           </Link>
         </div>
       </div>

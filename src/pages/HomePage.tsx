@@ -9,6 +9,14 @@ import { Link } from '../lib/router';
 import { useSettings } from '../lib/settingsContext';
 import type { DesignEdition } from '../types/studio';
 
+const SPECIALTIES = [
+  'Personal Link-in-Bio Websites',
+  'Creator & Influencer Profile Websites',
+  'Professional Digital Profile Pages',
+  'Business Link Pages',
+  'Custom Link-in-Bio Designs',
+] as const;
+
 export const HomePage: React.FC = () => {
   const { settings } = useSettings();
   const initialCached = getCachedDesigns();
@@ -37,7 +45,7 @@ export const HomePage: React.FC = () => {
       })
       .catch((err: unknown) => {
         if (!active) return;
-        setError(err instanceof Error ? err.message : 'Unable to load selected designs.');
+        setError(err instanceof Error ? err.message : 'Unable to load profile editions.');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -50,10 +58,10 @@ export const HomePage: React.FC = () => {
   return (
     <div className="bg-white">
       <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
-              <div className="mb-6 inline-flex items-center gap-3 text-[13px] font-medium text-[#5B21B6]">
+              <div className="mb-6 inline-flex items-center gap-3 text-[13px] font-medium text-[#111115]">
                 <UniqoLogo animated size="md" />
                 <span aria-hidden="true" className="text-[#D4D4D8]">
                   /
@@ -64,7 +72,7 @@ export const HomePage: React.FC = () => {
               <h1
                 className="font-display font-semibold tracking-[-0.035em] text-[#111115] leading-[1.06]"
                 style={{
-                  fontSize: 'clamp(2.35rem, 4.4vw, 3.85rem)',
+                  fontSize: 'clamp(2.25rem, 4.1vw, 3.6rem)',
                   textWrap: 'balance',
                 }}
               >
@@ -78,83 +86,108 @@ export const HomePage: React.FC = () => {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/limited"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-6 py-3 text-[14px] font-medium text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#5B21B6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#111115] px-6 py-3 text-[14px] font-medium text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#27272F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
                 >
-                  <span>Explore Limited</span>
+                  <span>Explore Profile Editions</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
 
                 <Link
                   to="/custom"
-                  className="optical-glass-button inline-flex min-h-[46px] items-center justify-center rounded-xl px-6 py-3 text-[14px] font-medium text-[#111115] whitespace-nowrap hover:text-[#4C1D95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+                  className="optical-glass-button inline-flex min-h-[46px] items-center justify-center rounded-xl px-6 py-3 text-[14px] font-medium text-[#111115] whitespace-nowrap hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
                 >
-                  Create Your Website
+                  Create Your Link Page
                 </Link>
               </div>
             </div>
 
             <div className="mt-10 grid grid-cols-2 gap-4 sm:mt-12">
               <div className="optical-glass-surface rounded-2xl p-4">
-                <p className="text-[12px] text-[#71717D]">Ready-Made Rule</p>
+                <p className="text-[12px] text-[#71717D]">Ready-Made Profiles</p>
                 <p className="mt-1 font-display text-[17px] font-semibold text-[#111115]">
                   One of One Ownership
                 </p>
               </div>
               <div className="optical-glass-surface rounded-2xl p-4">
-                <p className="text-[12px] text-[#71717D]">Bespoke Commissions</p>
+                <p className="text-[12px] text-[#71717D]">Exclusive Focus</p>
                 <p className="mt-1 font-display text-[17px] font-semibold text-[#111115]">
-                  Tailored From Scratch
+                  Link-in-Bio &amp; Profiles
                 </p>
               </div>
             </div>
           </div>
 
+          {/* Uncropped Hero Banner preserving natural aspect ratio on Desktop, Tablet & Mobile */}
           <div className="lg:col-span-6">
-            <div className="relative h-full min-h-[280px] overflow-hidden rounded-3xl border border-[#111115]/[0.07] bg-[#F5F3FF] lg:min-h-[460px]">
+            <div className="w-full">
               {!heroImgError && heroBannerSrc ? (
-                <picture className="block h-full w-full">
+                <picture className="block w-full">
                   {heroBannerWebp && <source srcSet={heroBannerWebp} type="image/webp" />}
                   <img
                     src={heroBannerSrc}
-                    alt={`${settings.studioName} studio showcase`}
+                    alt={`${settings.studioName} Link-in-Bio studio banner`}
                     width={900}
                     height={502}
                     fetchPriority="high"
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgError(true)}
-                    className="h-full w-full object-cover"
+                    className="block h-auto w-full max-w-full object-contain object-center"
                   />
                 </picture>
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#F5F3FF] via-white to-[#EDE9FE] p-10">
+                <div className="flex aspect-[16/9] w-full items-center justify-center bg-[#F4F4F6] p-10">
                   <div className="text-center">
                     <UniqoLogo animated size="md" />
-                    <p className="mt-3 text-sm text-[#52525E]">One of One Digital Editions</p>
+                    <p className="mt-3 text-sm text-[#52525E]">One-of-One Link-in-Bio Editions</p>
                   </div>
                 </div>
               )}
 
-              <div className="optical-glass-floating pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl px-4 py-3 sm:left-5 sm:right-auto sm:min-w-[280px]">
-                <div>
-                  <p className="text-[11px] font-medium text-[#5B21B6]">
-                    {settings.heroCaptionKicker}
-                  </p>
-                  <p className="font-display text-[14px] font-semibold text-[#111115]">
-                    {settings.heroCaptionText}
-                  </p>
-                </div>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#71717D]">
+                <span className="font-medium text-[#111115]">{settings.heroCaptionKicker}</span>
+                <span>{settings.heroCaptionText}</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="optical-refraction-field border-t border-[#111115]/[0.07] bg-[#FCFBFE]">
+      {/* Studio Focus — Link-in-Bio & Digital Profile Specialties */}
+      <section className="border-t border-[#111115]/[0.07] bg-white">
+        <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 sm:py-14">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-md">
+              <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#71717D]">
+                Exclusive Specialty
+              </p>
+              <h2 className="mt-2 font-display text-[24px] font-semibold tracking-[-0.02em] text-[#111115]">
+                Designed purely for Link-in-Bio &amp; Digital Profiles
+              </h2>
+            </div>
+
+            <ul className="grid flex-1 grid-cols-1 gap-x-8 gap-y-3 text-[14px] text-[#27272F] sm:grid-cols-2 lg:max-w-2xl">
+              {SPECIALTIES.map((service, idx) => (
+                <li
+                  key={service}
+                  className="flex items-baseline gap-3 border-b border-[#111115]/[0.06] pb-3"
+                >
+                  <span className="font-mono text-[11px] text-[#71717D]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-medium text-[#111115]">{service}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="optical-refraction-field border-t border-[#111115]/[0.07] bg-[#FAFAFB]">
         <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[13px] font-medium text-[#6D28D9]">{settings.featuredKicker}</p>
+              <p className="text-[13px] font-medium text-[#52525E]">{settings.featuredKicker}</p>
               <h2 className="mt-1.5 font-display text-[28px] font-semibold tracking-[-0.025em] text-[#111115] sm:text-[34px]">
                 {settings.featuredHeading}
               </h2>
@@ -162,7 +195,7 @@ export const HomePage: React.FC = () => {
 
             <Link
               to="/limited"
-              className="optical-glass-button inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-medium text-[#5B21B6] whitespace-nowrap hover:text-[#4C1D95]"
+              className="optical-glass-button inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] whitespace-nowrap hover:text-black"
             >
               <span>View all editions</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -189,10 +222,10 @@ export const HomePage: React.FC = () => {
           {!loading && !error && designs.length === 0 && (
             <div className="optical-glass-surface mt-8 rounded-2xl p-10 text-center">
               <p className="font-display text-[18px] font-semibold text-[#111115]">
-                No editions are currently featured
+                No profile editions are currently featured
               </p>
               <p className="mt-1.5 text-[14px] text-[#52525E]">
-                Request a bespoke build tailored to your exact specifications.
+                Commission a custom Link-in-Bio design tailored to your profile.
               </p>
             </div>
           )}

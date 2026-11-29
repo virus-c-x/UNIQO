@@ -25,7 +25,7 @@ const EMPTY_FORM: UpsertDesignInput = {
   editionNumber: '01',
   name: '',
   category: '',
-  price: 3500,
+  price: 1200,
   status: 'Available',
   featured: false,
   shortDescription: '',
@@ -194,14 +194,14 @@ export const LimitedManagerPanel: React.FC = () => {
             Limited Editions Management
           </h2>
           <p className="mt-1 text-[14px] text-[#52525E]">
-            Add, edit, retire, or remove ready-made One-of-One website editions.
+            Add, edit, retire, or remove ready-made One-of-One Link-in-Bio &amp; digital profile editions.
           </p>
         </div>
 
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#5B21B6]"
+          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#27272F]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Add Edition</span>
@@ -250,7 +250,7 @@ export const LimitedManagerPanel: React.FC = () => {
                       : null
                   );
                 }}
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -263,7 +263,7 @@ export const LimitedManagerPanel: React.FC = () => {
                 onChange={(e) =>
                   setEditing((prev) => (prev ? { ...prev, slug: slugify(e.target.value) } : null))
                 }
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 font-mono text-[13px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 font-mono text-[13px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -276,8 +276,8 @@ export const LimitedManagerPanel: React.FC = () => {
                 onChange={(e) =>
                   setEditing((prev) => (prev ? { ...prev, category: e.target.value } : null))
                 }
-                placeholder="e.g. Architecture & Spatial"
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+                placeholder="e.g. Personal Link-in-Bio"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -289,7 +289,7 @@ export const LimitedManagerPanel: React.FC = () => {
                 onChange={(e) =>
                   setEditing((prev) => (prev ? { ...prev, editionNumber: e.target.value } : null))
                 }
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -302,7 +302,7 @@ export const LimitedManagerPanel: React.FC = () => {
                 onChange={(e) =>
                   setEditing((prev) => (prev ? { ...prev, price: Number(e.target.value) } : null))
                 }
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -316,7 +316,7 @@ export const LimitedManagerPanel: React.FC = () => {
                       prev ? { ...prev, status: e.target.value as 'Available' | 'Sold' } : null
                     )
                   }
-                  className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+                  className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[14px] outline-none focus:border-[#111115]"
                 >
                   <option value="Available">Available</option>
                   <option value="Sold">Sold</option>
@@ -332,7 +332,7 @@ export const LimitedManagerPanel: React.FC = () => {
                       prev ? { ...prev, sortOrder: Number(e.target.value) } : null
                     )
                   }
-                  className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+                  className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[14px] outline-none focus:border-[#111115]"
                 />
               </div>
             </div>
@@ -345,7 +345,7 @@ export const LimitedManagerPanel: React.FC = () => {
               onChange={(e) =>
                 setEditing((prev) => (prev ? { ...prev, featured: e.target.checked } : null))
               }
-              className="h-4 w-4 accent-[#6D28D9]"
+              className="h-4 w-4 accent-[#111115]"
             />
             <span>Feature on Homepage</span>
           </label>
@@ -364,7 +364,7 @@ export const LimitedManagerPanel: React.FC = () => {
                     setEditing((prev) => (prev ? { ...prev, previewImage: e.target.value } : null))
                   }
                   placeholder="https://... or /src/assets/images/..."
-                  className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+                  className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#111115]"
                 />
                 <InlineMediaUploadButton
                   kind="design_preview"
@@ -391,7 +391,7 @@ export const LimitedManagerPanel: React.FC = () => {
                     )
                   }
                   placeholder="Optional MP4 / WEBM URL"
-                  className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+                  className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#111115]"
                 />
                 <InlineMediaUploadButton
                   kind="video"
@@ -415,7 +415,7 @@ export const LimitedManagerPanel: React.FC = () => {
               onChange={(e) =>
                 setEditing((prev) => (prev ? { ...prev, shortDescription: e.target.value } : null))
               }
-              className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
 
@@ -428,7 +428,7 @@ export const LimitedManagerPanel: React.FC = () => {
               onChange={(e) =>
                 setEditing((prev) => (prev ? { ...prev, fullDescription: e.target.value } : null))
               }
-              className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
 
@@ -441,7 +441,7 @@ export const LimitedManagerPanel: React.FC = () => {
                 rows={4}
                 value={deliverablesText}
                 onChange={(e) => setDeliverablesText(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[13px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -456,7 +456,7 @@ export const LimitedManagerPanel: React.FC = () => {
                   setEditing((prev) => (prev ? { ...prev, previewHtml: e.target.value } : null))
                 }
                 placeholder="Complete HTML document for live sandbox preview"
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 font-mono text-[12px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 font-mono text-[12px] outline-none focus:border-[#111115]"
               />
             </div>
           </div>
@@ -472,7 +472,7 @@ export const LimitedManagerPanel: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#6D28D9] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#5B21B6] disabled:opacity-60"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#111115] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#27272F] disabled:opacity-60"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
               <span>{saving ? 'Saving…' : 'Save Edition'}</span>
@@ -493,7 +493,7 @@ export const LimitedManagerPanel: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search editions by name or category…"
-            className="w-full rounded-xl border border-[#111115]/[0.12] bg-white py-2.5 pl-10 pr-4 text-[13px] outline-none focus:border-[#6D28D9]"
+            className="w-full rounded-xl border border-[#111115]/[0.12] bg-white py-2.5 pl-10 pr-4 text-[13px] outline-none focus:border-[#111115]"
           />
         </div>
 
@@ -505,7 +505,7 @@ export const LimitedManagerPanel: React.FC = () => {
               onClick={() => setStatusFilter(tab)}
               className={`min-h-[34px] rounded-lg px-3 py-1 text-[12px] font-medium ${
                 statusFilter === tab
-                  ? 'bg-[#6D28D9] text-white'
+                  ? 'bg-[#111115] text-white'
                   : 'text-[#52525E] hover:text-[#111115]'
               }`}
             >
@@ -535,7 +535,7 @@ export const LimitedManagerPanel: React.FC = () => {
                 <img
                   src={resolveAssetUrl(item.previewImage)}
                   alt={item.name}
-                  className="h-16 w-24 shrink-0 rounded-xl border border-[#111115]/[0.08] bg-[#F5F3FF] object-cover"
+                  className="h-16 w-24 shrink-0 rounded-xl border border-[#111115]/[0.08] bg-[#F4F4F6] object-cover"
                 />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#71717D]">
@@ -543,13 +543,13 @@ export const LimitedManagerPanel: React.FC = () => {
                     <span>·</span>
                     <span>{item.category}</span>
                     <span>·</span>
-                    <span className={item.status === 'Sold' ? 'text-[#71717D]' : 'font-medium text-[#5B21B6]'}>
+                    <span className={item.status === 'Sold' ? 'text-[#71717D]' : 'font-medium text-[#111115]'}>
                       {item.status}
                     </span>
                     {item.featured && (
                       <>
                         <span>·</span>
-                        <span className="text-[#6D28D9]">Featured</span>
+                        <span className="text-[#111115] font-medium">Featured</span>
                       </>
                     )}
                   </div>
@@ -582,7 +582,7 @@ export const LimitedManagerPanel: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openEdit(item)}
-                  className="optical-glass-button inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#5B21B6]"
+                  className="optical-glass-button inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#111115]"
                 >
                   <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Edit</span>

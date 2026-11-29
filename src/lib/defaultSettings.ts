@@ -4,45 +4,45 @@ export const DEFAULT_SETTINGS: WebsiteSettings = {
   studioName: 'UNIQO',
   logoUrl: '/brand/uniqo-logo.webp',
   faviconUrl: '/brand/uniqo-favicon.png',
-  metaTitle: 'UNIQO — Exclusive One-of-One Website Design Studio',
+  metaTitle: 'UNIQO — Exclusive One-of-One Link-in-Bio & Profile Websites',
   metaDescription:
-    'Exclusive One-of-One website design studio offering limited ready-made editions and bespoke custom websites.',
-  heroBadge: 'One-of-One Web Studio',
-  heroHeadline: 'Singular websites built to belong to one client alone.',
+    'Exclusive One-of-One design studio crafting personal Link-in-Bio websites, creator profiles, professional digital profile pages, and business link pages.',
+  heroBadge: 'One-of-One Link-in-Bio Studio',
+  heroHeadline: 'Bespoke Link-in-Bio & digital profile websites crafted for one owner alone.',
   heroDescription:
-    'UNIQO crafts exclusive ready-made website editions and bespoke custom builds. Every limited edition is sold once and permanently retired.',
+    'UNIQO designs exclusive Link-in-Bio pages and digital identity hubs for creators, professionals, and modern businesses. Ready-made editions are sold once and permanently retired.',
   heroBannerUrl: '/src/assets/images/hero_studio_glass_1795877624082.jpg',
   heroCaptionKicker: 'Studio Principle',
   heroCaptionText: 'Released Once · Never Duplicated',
-  featuredKicker: 'Selected Editions',
-  featuredHeading: 'Curated One-of-One releases',
+  featuredKicker: 'Limited Editions',
+  featuredHeading: 'Curated One-of-One profile releases',
   aboutKicker: 'About UNIQO',
-  aboutHeadline: 'Design should not be sold twice.',
+  aboutHeadline: 'A personal link page should never look mass-produced.',
   aboutIntro:
-    'UNIQO STUDIO is an independent website design studio built around permanence and singularity. Instead of licensing the same visual system to hundreds of brands, we release finite ready-made editions and bespoke custom builds.',
+    'UNIQO STUDIO is an independent design studio dedicated exclusively to Link-in-Bio and digital profile websites. Instead of generic tree-style link templates reused across millions of accounts, we craft singular, editorial profile pages sold strictly One of One.',
   aboutPillars: [
     {
       number: '01',
       title: 'One of One Rule',
       description:
-        'Every ready-made design in our Limited collection is available to one client only. Once acquired, it is marked Sold and permanently locked.',
+        'Every ready-made Link-in-Bio edition in our Limited collection is acquired by one client only. Once purchased, it is marked Sold and permanently withdrawn.',
     },
     {
       number: '02',
-      title: 'Intentional Craft',
+      title: 'Built Exclusively for Profiles',
       description:
-        'Each surface, typographic ratio, and motion curve is composed deliberately for clarity, speed, and restraint across desktop and mobile devices.',
+        'Personal Link-in-Bio websites, creator & influencer profiles, professional digital profile pages, and business link pages — intentionally composed for mobile and desktop clarity.',
     },
     {
       number: '03',
-      title: 'Bespoke Commissions',
+      title: 'Custom Link-in-Bio Commissions',
       description:
-        'When a project calls for original architecture from the ground up, we design and build directly around your brief and visual references.',
+        'When your presence calls for original layout, custom link hierarchy, and distinct typography from the ground up, we design your bespoke profile page around your identity.',
     },
   ],
   contactHeadline: 'Reach UNIQO Studio',
   contactIntro:
-    'Connect directly via WhatsApp, Instagram, GitHub, or send a structured inquiry below.',
+    'Connect directly via WhatsApp, Instagram, GitHub, or send a message regarding a Limited profile edition or Custom Link-in-Bio build.',
   whatsappDisplay: '0773393440',
   whatsappUrl: 'https://wa.me/212773393440',
   instagramHandle: '@othmane_c_x',
@@ -57,8 +57,8 @@ export const DEFAULT_SETTINGS: WebsiteSettings = {
     contact: 'Contact',
   },
   footerDescription:
-    'Independent website design studio. Ready-made editions sold strictly One of One, alongside bespoke custom builds.',
-  footerCopyright: 'UNIQO Studio. Every ready-made edition is sold once.',
+    'Independent studio specializing exclusively in Link-in-Bio and digital profile websites. Ready-made editions sold strictly One of One, alongside bespoke commissions.',
+  footerCopyright: 'UNIQO Studio. Exclusive Link-in-Bio & Digital Profile Websites.',
   footerTagline: 'One of One Design Philosophy',
 };
 

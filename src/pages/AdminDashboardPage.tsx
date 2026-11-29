@@ -86,7 +86,7 @@ export const AdminDashboardPage: React.FC = () => {
             <span aria-hidden="true" className="text-[#D4D4D8]">
               /
             </span>
-            <span className="text-[13px] font-medium text-[#5B21B6]">Admin Studio</span>
+            <span className="text-[13px] font-medium text-[#52525E]">Admin Studio</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -131,8 +131,8 @@ export const AdminDashboardPage: React.FC = () => {
                     aria-current={active ? 'page' : undefined}
                     className={`inline-flex min-h-[42px] shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2 text-[13px] font-medium whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-[#6D28D9] text-white'
-                        : 'text-[#27272F] hover:bg-[#F5F3FF] hover:text-[#4C1D95]'
+                        ? 'bg-[#111115] text-white'
+                        : 'text-[#27272F] hover:bg-[#F4F4F6] hover:text-[#111115]'
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />

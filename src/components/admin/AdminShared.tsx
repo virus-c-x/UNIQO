@@ -114,7 +114,7 @@ export const InlineMediaUploadButton: React.FC<InlineMediaUploadButtonProps> = (
         type="button"
         disabled={uploading}
         onClick={() => inputRef.current?.click()}
-        className="optical-glass-button inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[12px] font-medium text-[#111115] hover:text-[#4C1D95] disabled:opacity-60"
+        className="optical-glass-button inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[12px] font-medium text-[#111115] hover:text-[#52525E] disabled:opacity-60"
       >
         <Upload className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{uploading ? 'Uploading…' : label}</span>
@@ -133,7 +133,7 @@ export const AdminNoticeBanner: React.FC<{
     className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-[13px] ${
       type === 'error'
         ? 'border-red-200 bg-red-50 text-red-800'
-        : 'border-[#6D28D9]/25 bg-[#F5F3FF] text-[#3B0764]'
+        : 'border-[#111115]/20 bg-[#F4F4F6] text-[#111115]'
     }`}
   >
     <span>{message}</span>

@@ -17,7 +17,7 @@ function wrapPreviewDocument(title: string, styles: string, body: string, script
     -webkit-font-smoothing: antialiased;
   }
   img { max-width: 100%; height: auto; }
-  button { font: inherit; cursor: pointer; background: none; border: none; }
+  button, a { font: inherit; cursor: pointer; background: none; border: none; color: inherit; text-decoration: none; }
   ${styles}
 </style>
 </head>
@@ -33,124 +33,101 @@ ${script}
 export const INITIAL_DESIGNS: DesignEdition[] = [
   {
     id: 'ed-01',
-    slug: 'aeterna-architecture',
+    slug: 'monolith-personal-bio',
     editionNumber: '01',
-    name: 'Aeterna Architecture',
-    category: 'Architecture & Spatial',
-    price: 3800,
+    name: 'Monolith Personal Bio',
+    category: 'Personal Link-in-Bio',
+    price: 950,
     currency: 'USD',
     status: 'Available',
     featured: true,
     shortDescription:
-      'Monograph-inspired digital flagship built for architectural practices and spatial studios.',
+      'Minimalist monochrome Link-in-Bio edition designed for personal identity, curated links, and direct contact.',
     fullDescription:
-      'Aeterna Architecture is an editorial One-of-One web edition structured around disciplined Swiss grid proportions, generous alabaster whitespace, and crisp lavender-slate typographic rules. Designed to let built structures and spatial drawings hold complete authority without visual clutter.',
+      'Monolith Personal Bio replaces generic link trees with an architectural, high-contrast personal page. Structured around balanced editorial whitespace, a refined identity header, categorized link rows, and an instant bio/contact switch.',
     deliverables: [
-      'Complete production codebase (TypeScript + responsive layout)',
-      'Interactive Practice, Selected Works, and Monograph Index views',
-      'Custom typographic scale and spatial grid tokens',
+      'Complete production codebase tailored for mobile & desktop link traffic',
+      'Custom bio header, curated link rows, and social icon bar',
+      'One-tap handle copy & direct contact drawer',
       'Exclusive One-of-One ownership transfer — permanently retired upon sale',
     ],
     architectureNotes:
-      'Built around a 12-column editorial baseline with high-contrast monochrome framing and focused interactive project index.',
+      'Single-column centered editorial profile architecture tuned for sub-second mobile load from Instagram, TikTok, and X bio referrals.',
     previewImage: '/src/assets/images/edition_atelier_arch_1795877623894.jpg',
     demoVideoUrl: null,
     soldAt: null,
     previewHtml: wrapPreviewDocument(
-      'Studio Aeterna — Architecture & Spatial',
+      'Julian Vance — Personal Link-in-Bio',
       `
-      body { background: #fafafa; color: #121215; }
-      .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 18px; padding: 16px 28px; border-bottom: 1px solid #e4e4e7; background: #fff; position: sticky; top: 0; z-index: 10; }
-      .brand { font-weight: 700; letter-spacing: -0.03em; font-size: 16px; white-space: nowrap; }
-      .nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #52525b; }
-      .nav button { padding: 4px 0; white-space: nowrap; }
-      .nav button.active { color: #5b21b6; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
-      .wrap { max-width: 960px; margin: 0 auto; padding: 44px 28px; }
-      .kicker { font-size: 12px; color: #6d28d9; letter-spacing: 0.04em; margin-bottom: 12px; }
-      h1 { font-size: clamp(28px, 5vw, 56px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.06; margin-bottom: 18px; overflow-wrap: break-word; }
-      .lead { font-size: 15px; color: #52525b; max-width: 56ch; margin-bottom: 32px; }
-      .hero-slab { background: linear-gradient(135deg, #f3f0ff 0%, #e4e4e7 100%); min-height: 200px; border: 1px solid #d4d4d8; display: flex; align-items: flex-end; padding: 20px; margin-bottom: 32px; }
-      .hero-slab span { font-size: 13px; color: #27272a; background: rgba(255,255,255,0.88); padding: 6px 12px; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
-      .card { background: #fff; border: 1px solid #e4e4e7; padding: 20px; transition: border-color 180ms ease; text-align: left; }
-      .card:hover { border-color: #7c3aed; }
-      .card-num { font-size: 12px; color: #71717a; margin-bottom: 8px; }
-      .card-title { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
-      .card-meta { font-size: 13px; color: #52525b; }
-      .detail-box { margin-top: 24px; background: #fff; border: 1px solid #ddd6fe; padding: 20px; display: none; font-size: 14px; }
-      .detail-box.open { display: block; }
-      @media (max-width: 560px) {
-        .bar { padding: 14px 16px; }
-        .wrap { padding: 26px 16px; }
-        .hero-slab { min-height: 150px; padding: 14px; margin-bottom: 24px; }
-      }
+      body { background: #ffffff; color: #111115; }
+      .page { max-width: 460px; margin: 0 auto; padding: 40px 20px 52px; }
+      .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 12px; color: #71717d; }
+      .copy-btn { border: 1px solid #e4e4e7; padding: 5px 10px; border-radius: 8px; font-size: 11px; color: #111115; }
+      .copy-btn:hover { background: #f4f4f6; }
+      .avatar { width: 68px; height: 68px; border-radius: 999px; background: #111115; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 20px; letter-spacing: -0.02em; margin-bottom: 16px; }
+      h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 6px; }
+      .role { font-size: 13px; color: #52525e; margin-bottom: 14px; }
+      .bio { font-size: 14px; color: #3f3f46; margin-bottom: 26px; }
+      .tabs { display: flex; gap: 8px; margin-bottom: 18px; border-bottom: 1px solid #e4e4e7; padding-bottom: 10px; }
+      .tab { font-size: 13px; color: #71717d; padding: 4px 10px; border-radius: 8px; }
+      .tab.active { background: #111115; color: #fff; }
+      .links { display: flex; flex-direction: column; gap: 10px; }
+      .link-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 16px; border: 1px solid #e4e4e7; border-radius: 12px; background: #fafafa; transition: border-color 150ms ease, background 150ms ease; text-align: left; }
+      .link-row:hover { border-color: #111115; background: #fff; }
+      .link-title { font-size: 14px; font-weight: 600; color: #111115; }
+      .link-sub { font-size: 12px; color: #71717d; margin-top: 2px; }
+      .arrow { font-size: 14px; color: #52525e; }
+      .note { margin-top: 14px; font-size: 12px; color: #52525e; min-height: 18px; }
       `,
       `
-      <header class="bar">
-        <div class="brand">STUDIO AETERNA</div>
-        <nav class="nav">
-          <button type="button" class="active" data-tab="practice">Practice</button>
-          <button type="button" data-tab="works">Works</button>
-          <button type="button" data-tab="approach">Approach</button>
-        </nav>
-      </header>
-      <main class="wrap">
-        <div id="view-practice" class="view">
-          <p class="kicker">Architecture & Spatial Monograph</p>
-          <h1>Civic restraint carved in concrete, timber, and daylight.</h1>
-          <p class="lead">Independent architectural practice designing libraries, coastal pavilions, and cultural halls with enduring material clarity.</p>
-          <div class="hero-slab"><span>Featured Pavilion — Nordic Timber &amp; Limestone Study</span></div>
-          <div class="grid">
-            <button type="button" class="card" data-project="Nordic Library — 4,200 sqm public reading hall framed in pale ash and cast concrete.">
-              <div class="card-num">01 · Cultural</div>
-              <div class="card-title">Nordic Library</div>
-              <div class="card-meta">Oslo · Completed</div>
-            </button>
-            <button type="button" class="card" data-project="City Hall Annex — Translucent glass courtyard connecting civic archive wings.">
-              <div class="card-num">02 · Civic</div>
-              <div class="card-title">City Hall Annex</div>
-              <div class="card-meta">Zurich · In Construction</div>
-            </button>
-            <button type="button" class="card" data-project="Seaside Villa — Cantilevered stone residence tuned to coastal wind and horizon light.">
-              <div class="card-num">03 · Residential</div>
-              <div class="card-title">Seaside Villa</div>
-              <div class="card-meta">Gotland · Completed</div>
-            </button>
-          </div>
-          <div id="project-detail" class="detail-box"></div>
+      <main class="page">
+        <div class="top">
+          <span>@julianvance</span>
+          <button type="button" class="copy-btn" id="copy-handle">Copy Profile Link</button>
         </div>
-        <div id="view-works" class="view" style="display:none">
-          <p class="kicker">Selected Index</p>
-          <h1>Built &amp; Unbuilt Works</h1>
-          <p class="lead">Select any project dossier from the Practice overview to inspect spatial program notes and site context.</p>
+        <div class="avatar">JV</div>
+        <h1>Julian Vance</h1>
+        <p class="role">Creative Director · Zurich &amp; Paris</p>
+        <p class="bio">Visual direction, private editorial essays, and direct booking links in one quiet place.</p>
+        <div class="tabs">
+          <button type="button" class="tab active" data-panel="links">Curated Links</button>
+          <button type="button" class="tab" data-panel="about">Profile Note</button>
         </div>
-        <div id="view-approach" class="view" style="display:none">
-          <p class="kicker">Methodology</p>
-          <h1>Proportion Before Ornament</h1>
-          <p class="lead">Every structure begins with section studies on daylight depth, structural span honesty, and acoustic calm.</p>
-        </div>
+        <section id="panel-links" class="links">
+          <button type="button" class="link-row" data-msg="Opened: 2026 Visual Archive">
+            <div><div class="link-title">Selected Archive</div><div class="link-sub">Curated editorial work</div></div>
+            <span class="arrow">↗</span>
+          </button>
+          <button type="button" class="link-row" data-msg="Opened: Private Newsletter">
+            <div><div class="link-title">Weekly Studio Notes</div><div class="link-sub">Read the latest issue</div></div>
+            <span class="arrow">↗</span>
+          </button>
+          <button type="button" class="link-row" data-msg="Opened: Direct Booking Calendar">
+            <div><div class="link-title">Book a 1:1 Consultation</div><div class="link-sub">Available next month</div></div>
+            <span class="arrow">↗</span>
+          </button>
+        </section>
+        <section id="panel-about" style="display:none; padding: 16px; border: 1px solid #e4e4e7; border-radius: 12px; font-size: 13px; color: #3f3f46;">
+          Working independently across art direction and print curation since 2019. Use the links tab to reach active projects or private booking.
+        </section>
+        <p class="note" id="status-note"></p>
       </main>
       `,
       `
-      const buttons = document.querySelectorAll('[data-tab]');
-      const views = {
-        practice: document.getElementById('view-practice'),
-        works: document.getElementById('view-works'),
-        approach: document.getElementById('view-approach'),
-      };
-      buttons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          buttons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const key = btn.getAttribute('data-tab');
-          Object.entries(views).forEach(([k, el]) => { el.style.display = k === key ? 'block' : 'none'; });
-        });
+      const status = document.getElementById('status-note');
+      document.getElementById('copy-handle').addEventListener('click', () => {
+        status.textContent = 'Profile URL copied: uniqo.bio/julianvance';
       });
-      const detail = document.getElementById('project-detail');
-      document.querySelectorAll('[data-project]').forEach(card => {
-        card.addEventListener('click', () => {
-          detail.textContent = card.getAttribute('data-project');
-          detail.classList.add('open');
+      document.querySelectorAll('[data-msg]').forEach(el => {
+        el.addEventListener('click', () => { status.textContent = el.getAttribute('data-msg'); });
+      });
+      const panels = { links: document.getElementById('panel-links'), about: document.getElementById('panel-about') };
+      document.querySelectorAll('[data-panel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-panel]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const key = btn.getAttribute('data-panel');
+          Object.entries(panels).forEach(([k, el]) => { el.style.display = k === key ? (k === 'links' ? 'flex' : 'block') : 'none'; });
         });
       });
       `
@@ -158,204 +135,153 @@ export const INITIAL_DESIGNS: DesignEdition[] = [
   },
   {
     id: 'ed-02',
-    slug: 'botanica-atelier',
+    slug: 'atelier-creator-hub',
     editionNumber: '02',
-    name: 'Botanica Atelier',
-    category: 'Editorial Commerce',
-    price: 4200,
+    name: 'Atelier Creator Hub',
+    category: 'Creator & Influencer Profile',
+    price: 1250,
     currency: 'USD',
     status: 'Available',
     featured: true,
     shortDescription:
-      'Alabaster and deep plum digital storefront crafted for tactile goods, ceramics, and botanical objects.',
+      'Editorial Link-in-Bio hub built for creators, public figures, and talent to unify channels and brand inquiries.',
     fullDescription:
-      'Botanica Atelier pairs tranquil editorial product presentation with an unobtrusive interactive shopping bag. Built for independent makers and luxury object houses that demand quiet sophistication instead of noisy promotional banners.',
+      'Atelier Creator Hub elevates a creator bio link into a calm editorial identity page. Includes a featured spotlight card, categorized social & media links, and a dedicated brand collaboration drawer without bloated templates.',
     deliverables: [
-      'Complete storefront interface with interactive bag drawer',
-      'Collection filtering and object detail layout',
-      'Refined alabaster and plum palette system',
+      'Responsive Creator Link-in-Bio layout with featured spotlight block',
+      'Dedicated Brand Collaborations & Press Kit link drawer',
+      'Interactive category switcher for Media, Socials, and Bookings',
       'Exclusive One-of-One ownership transfer — permanently retired upon sale',
     ],
     architectureNotes:
-      'Structured around calm 3-column object galleries, subtle hairline dividers, and instant client-side bag state.',
+      'Designed around mobile-first thumb reachability with clean monochrome borders and instant tab switching.',
     previewImage: '/src/assets/images/edition_flora_commerce_1795877624501.jpg',
     demoVideoUrl: null,
     soldAt: null,
     previewHtml: wrapPreviewDocument(
-      'Aetherial Botanica — Alabaster Collection',
+      'Sora Lin — Creator Link Hub',
       `
-      body { background: #fdfcfe; color: #1c1921; }
-      .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 14px; padding: 16px 28px; border-bottom: 1px solid #ede9fe; background: #fff; position: sticky; top: 0; z-index: 10; }
-      .logo { font-size: 14px; letter-spacing: 0.1em; font-weight: 600; color: #3b0764; }
-      .bag-btn { font-size: 13px; color: #5b21b6; border: 1px solid #ddd6fe; padding: 6px 12px; white-space: nowrap; }
-      .container { max-width: 920px; margin: 0 auto; padding: 36px 28px; }
-      .banner { background: linear-gradient(120deg, #f5f3ff 0%, #faf5ff 55%, #f4f4f5 100%); padding: 30px; border: 1px solid #e9d5ff; margin-bottom: 30px; }
-      .banner h1 { font-size: clamp(24px, 4vw, 42px); font-weight: 500; letter-spacing: -0.02em; color: #2e1065; margin-bottom: 8px; }
-      .banner p { font-size: 14px; color: #52525b; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; }
-      .item { background: #fff; border: 1px solid #ece9f2; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-      .swatch { height: 110px; background: linear-gradient(160deg, #f3f0ff, #e4e4e7); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5b21b6; }
-      .item h2 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-      .price { font-size: 13px; color: #6b7280; margin-bottom: 14px; }
-      .add { width: 100%; background: #4c1d95; color: #fff; padding: 10px 14px; font-size: 13px; }
-      .add:hover { background: #5b21b6; }
-      .bag-panel { margin-top: 24px; padding: 18px; background: #f9f7ff; border: 1px solid #ddd6fe; display: none; }
-      .bag-panel.open { display: block; }
-      @media (max-width: 560px) {
-        .header { padding: 14px 16px; }
-        .container { padding: 24px 16px; }
-        .banner { padding: 20px; margin-bottom: 22px; }
-      }
+      body { background: #f8f8fa; color: #111115; }
+      .wrap { max-width: 500px; margin: 0 auto; padding: 36px 18px 48px; }
+      .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 18px; padding: 24px; }
+      .kicker { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #71717d; margin-bottom: 10px; }
+      h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 6px; }
+      .bio { font-size: 14px; color: #52525e; margin-bottom: 20px; }
+      .spotlight { background: #111115; color: #fff; border-radius: 14px; padding: 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .spotlight small { display: block; font-size: 11px; color: #a1a1aa; margin-bottom: 3px; }
+      .spotlight strong { font-size: 15px; font-weight: 600; }
+      .btn-light { background: #fff; color: #111115; padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+      .list { display: flex; flex-direction: column; gap: 9px; }
+      .item { display: flex; justify-content: space-between; align-items: center; padding: 13px 15px; border: 1px solid #e4e4e7; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 500; text-align: left; }
+      .item:hover { border-color: #111115; }
+      .item span { font-size: 12px; color: #71717d; font-weight: 400; }
+      .feedback { margin-top: 14px; font-size: 12px; color: #3f3f46; min-height: 18px; }
       `,
       `
-      <header class="header">
-        <div class="logo">AETHERIAL BOTANICA</div>
-        <button type="button" class="bag-btn" id="bag-toggle">Bag (<span id="bag-count">0</span>)</button>
-      </header>
-      <main class="container">
-        <section class="banner">
-          <h1>The Alabaster Collection</h1>
-          <p>Hand-finished porcelain vessels and botanical wax editions for quiet interiors.</p>
-        </section>
-        <section class="grid">
-          <article class="item">
+      <main class="wrap">
+        <div class="card">
+          <p class="kicker">Creator Profile · @soralin</p>
+          <h1>Sora Lin</h1>
+          <p class="bio">Documentary filmmaker &amp; visual storyteller. Watch recent films, listen to talks, or request brand collaborations.</p>
+          <div class="spotlight">
             <div>
-              <div class="swatch">Porcelain Vessel</div>
-              <h2>Aura Porcelain Vase</h2>
-              <p class="price">$340</p>
+              <small>Featured Release</small>
+              <strong>Kyoto Light — Short Film</strong>
             </div>
-            <button type="button" class="add" data-item="Aura Porcelain Vase ($340)">Add to Bag</button>
-          </article>
-          <article class="item">
-            <div>
-              <div class="swatch">Botanical Wax</div>
-              <h2>Alabaster Gilded Candle</h2>
-              <p class="price">$110</p>
-            </div>
-            <button type="button" class="add" data-item="Alabaster Gilded Candle ($110)">Add to Bag</button>
-          </article>
-          <article class="item">
-            <div>
-              <div class="swatch">Carved Stone</div>
-              <h2>Sylvan Flora Sculpture</h2>
-              <p class="price">$260</p>
-            </div>
-            <button type="button" class="add" data-item="Sylvan Flora Sculpture ($260)">Add to Bag</button>
-          </article>
-        </section>
-        <section class="bag-panel" id="bag-panel">
-          <strong>Selected Objects</strong>
-          <ul id="bag-list" style="margin-top:8px; padding-left:18px; font-size:13px; color:#3f3f46;"></ul>
-        </section>
+            <button type="button" class="btn-light" data-action="Playing featured preview: Kyoto Light">Watch</button>
+          </div>
+          <div class="list">
+            <button type="button" class="item" data-action="Opening YouTube Channel (@soralin)">YouTube Channel <span>420K</span></button>
+            <button type="button" class="item" data-action="Opening Instagram (@soralin.studio)">Instagram <span>@soralin.studio</span></button>
+            <button type="button" class="item" data-action="Opening Podcast &amp; Talks">Podcast Appearances <span>2026</span></button>
+            <button type="button" class="item" data-action="Opening Brand &amp; Press Inquiries">Brand &amp; Press Kit <span>PDF</span></button>
+          </div>
+          <p class="feedback" id="creator-feedback"></p>
+        </div>
       </main>
       `,
       `
-      const items = [];
-      const countEl = document.getElementById('bag-count');
-      const listEl = document.getElementById('bag-list');
-      const panelEl = document.getElementById('bag-panel');
-      document.getElementById('bag-toggle').addEventListener('click', () => {
-        panelEl.classList.toggle('open');
-      });
-      document.querySelectorAll('.add').forEach(btn => {
-        btn.addEventListener('click', () => {
-          items.push(btn.getAttribute('data-item'));
-          countEl.textContent = String(items.length);
-          listEl.innerHTML = items.map(i => '<li>' + i + '</li>').join('');
-          panelEl.classList.add('open');
-        });
+      const fb = document.getElementById('creator-feedback');
+      document.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => { fb.textContent = btn.getAttribute('data-action'); });
       });
       `
     ),
   },
   {
     id: 'ed-03',
-    slug: 'audioprecision-m60',
+    slug: 'meridian-executive-card',
     editionNumber: '03',
-    name: 'AudioPrecision M60',
-    category: 'Hardware & Product',
-    price: 4600,
+    name: 'Meridian Digital Card',
+    category: 'Professional Digital Profile',
+    price: 1100,
     currency: 'USD',
     status: 'Available',
     featured: true,
     shortDescription:
-      'Swiss-grid hardware showcase engineered for acoustic instruments and precision studio devices.',
+      'Precision digital profile page crafted for consultants, founders, and executives replacing paper cards.',
     fullDescription:
-      'AudioPrecision M60 translates industrial engineering rigor into a crisp digital product launch system. Features interactive specification tabs, acoustic mode selectors, and high-legibility technical typography without visual bloat.',
+      'Meridian Digital Card presents executive credentials, direct contact channels, and key external links in an understated Swiss-grid profile layout. Built to convert link clicks into meetings with zero visual noise.',
     deliverables: [
-      'Product launch hero + interactive specification switcher',
-      'Hardware comparison grid with tabular numerals',
-      'Modular technical datasheet components',
+      'Executive profile layout with Bio, Credentials, and Direct Links views',
+      'One-tap direct messaging & calendar link actions',
+      'Crisp neutral gray & obsidian typographic system',
       'Exclusive One-of-One ownership transfer — permanently retired upon sale',
     ],
     architectureNotes:
-      'Engineered for rapid product comprehension with zero decorative clutter and clean tabular specification toggles.',
+      'Balanced two-tab digital profile structure prioritizing fast contact discovery and high-legibility credentials.',
     previewImage: '/src/assets/images/edition_forma_audio_1795877624492.jpg',
     demoVideoUrl: null,
     soldAt: null,
     previewHtml: wrapPreviewDocument(
-      'AudioPrecision M60 — Acoustic Hardware',
+      'Nadia K. — Professional Digital Profile',
       `
-      body { background: #ffffff; color: #0f172a; }
-      .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 14px; padding: 16px 28px; border-bottom: 1px solid #e2e8f0; background: #fff; position: sticky; top: 0; z-index: 10; }
-      .mark { font-weight: 700; font-size: 14px; letter-spacing: 0.06em; }
-      .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-      .tab { padding: 6px 12px; font-size: 12px; border: 1px solid #cbd5e1; color: #475569; white-space: nowrap; }
-      .tab.active { background: #5b21b6; color: #fff; border-color: #5b21b6; }
-      .wrap { max-width: 920px; margin: 0 auto; padding: 36px 28px; }
-      h1 { font-size: clamp(26px, 4vw, 46px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 12px; }
-      .sub { font-size: 15px; color: #475569; max-width: 56ch; margin-bottom: 26px; }
-      .spec-panel { border: 1px solid #e2e8f0; background: #f8fafc; padding: 20px; }
-      .spec-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
-      .spec-row:last-child { border-bottom: none; }
-      .val { font-family: ui-monospace, monospace; font-weight: 600; color: #4c1d95; }
-      @media (max-width: 560px) {
-        .nav { padding: 14px 16px; }
-        .wrap { padding: 24px 16px; }
-        .spec-panel { padding: 16px; }
-      }
+      body { background: #ffffff; color: #111115; }
+      .wrap { max-width: 540px; margin: 0 auto; padding: 36px 20px; }
+      .head { border-bottom: 1px solid #e4e4e7; padding-bottom: 20px; margin-bottom: 20px; }
+      .meta { font-size: 12px; font-family: ui-monospace, monospace; color: #71717d; margin-bottom: 8px; }
+      h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 6px; }
+      .title { font-size: 14px; color: #52525e; }
+      .switch { display: flex; gap: 8px; margin-bottom: 18px; }
+      .pill { padding: 7px 14px; border: 1px solid #d4d4d8; border-radius: 10px; font-size: 12px; font-weight: 500; color: #52525e; }
+      .pill.active { background: #111115; color: #fff; border-color: #111115; }
+      .row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f4f4f5; font-size: 14px; width: 100%; text-align: left; }
+      .row:hover strong { text-decoration: underline; }
+      .val { font-size: 12px; color: #71717d; }
       `,
       `
-      <header class="nav">
-        <div class="mark">AUDIOPRECISION</div>
-        <div class="tabs">
-          <button type="button" class="tab active" data-model="m60">M60 Analyzer</button>
-          <button type="button" class="tab" data-model="c12">C12 Preamp</button>
-        </div>
-      </header>
       <main class="wrap">
-        <h1 id="hw-title">Acuity M60 Reference Analyzer</h1>
-        <p class="sub" id="hw-sub">Dual-channel acoustic measurement instrument calibrated for mastering rooms and transducer laboratories.</p>
-        <section class="spec-panel" id="spec-panel">
-          <div class="spec-row"><span>Dynamic Range</span><span class="val">132 dB (A-weighted)</span></div>
-          <div class="spec-row"><span>Sample Rate</span><span class="val">384 kHz / 32-bit</span></div>
-          <div class="spec-row"><span>Chassis Material</span><span class="val">Anodized 6061 Aluminum</span></div>
+        <header class="head">
+          <div class="meta">DIGITAL PROFILE · GENEVA</div>
+          <h1>Nadia Karimi</h1>
+          <p class="title">Principal Advisor — Design Strategy &amp; Brand Systems</p>
+        </header>
+        <div class="switch">
+          <button type="button" class="pill active" data-view="links">Direct Links</button>
+          <button type="button" class="pill" data-view="bio">Credentials</button>
+        </div>
+        <section id="v-links">
+          <button type="button" class="row" data-ping="Opening LinkedIn Profile"><strong>LinkedIn Profile</strong><span class="val">Connect ↗</span></button>
+          <button type="button" class="row" data-ping="Opening WhatsApp Direct"><strong>WhatsApp Direct</strong><span class="val">Message ↗</span></button>
+          <button type="button" class="row" data-ping="Opening Advisory Calendar"><strong>Schedule Intro Call</strong><span class="val">20 min ↗</span></button>
+          <button type="button" class="row" data-ping="Opening Selected Case Notes"><strong>Advisory Dossier</strong><span class="val">Read ↗</span></button>
         </section>
+        <section id="v-bio" style="display:none; font-size:14px; color:#3f3f46; line-height:1.65;">
+          11 years advising independent studios and consumer founders across Europe and MENA on positioning, naming, and digital presence.
+        </section>
+        <p id="ping-out" style="margin-top:16px; font-size:12px; color:#52525e;"></p>
       </main>
       `,
       `
-      const data = {
-        m60: {
-          title: 'Acuity M60 Reference Analyzer',
-          sub: 'Dual-channel acoustic measurement instrument calibrated for mastering rooms and transducer laboratories.',
-          rows: [['Dynamic Range','132 dB (A-weighted)'],['Sample Rate','384 kHz / 32-bit'],['Chassis Material','Anodized 6061 Aluminum']]
-        },
-        c12: {
-          title: 'C12 Transparent Mic Preamp',
-          sub: 'Ultra-low-noise discrete solid-state preamplifier with stepped 1 dB precision gain control.',
-          rows: [['Equivalent Input Noise','-129.5 dBu'],['Gain Range','+6 dB to +72 dB'],['Harmonic Distortion','< 0.0004% THD+N']]
-        }
-      };
-      document.querySelectorAll('[data-model]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-model]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const d = data[btn.getAttribute('data-model')];
-          document.getElementById('hw-title').textContent = d.title;
-          document.getElementById('hw-sub').textContent = d.sub;
-          document.getElementById('spec-panel').innerHTML = d.rows.map(([k,v]) =>
-            '<div class="spec-row"><span>' + k + '</span><span class="val">' + v + '</span></div>'
-          ).join('');
+      const out = document.getElementById('ping-out');
+      document.querySelectorAll('[data-ping]').forEach(r => r.addEventListener('click', () => { out.textContent = r.getAttribute('data-ping'); }));
+      const views = { links: document.getElementById('v-links'), bio: document.getElementById('v-bio') };
+      document.querySelectorAll('[data-view]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-view]').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          const k = b.getAttribute('data-view');
+          Object.entries(views).forEach(([key, el]) => { el.style.display = key === k ? 'block' : 'none'; });
         });
       });
       `
@@ -363,78 +289,57 @@ export const INITIAL_DESIGNS: DesignEdition[] = [
   },
   {
     id: 'ed-04',
-    slug: 'thorne-exhibition',
+    slug: 'maison-studio-links',
     editionNumber: '04',
-    name: 'Thorne Exhibition',
-    category: 'Gallery & Archive',
-    price: 3500,
+    name: 'Maison Business Links',
+    category: 'Business Link Page',
+    price: 1350,
     currency: 'USD',
     status: 'Sold',
     featured: false,
     shortDescription:
-      'Museum-grade exhibition archive and viewing room designed for contemporary galleries.',
+      'Refined Business Link Page unifying bookings, locations, social channels, and flagship destinations.',
     fullDescription:
-      'Thorne Exhibition presents sculptural and fine-art collections inside a tranquil digital viewing room. This edition has already been acquired by a private client under our One-of-One exclusivity policy and remains archived here as a reference study.',
+      'Maison Business Links gives hospitality venues, design practices, and independent businesses a unified link destination for social traffic. This One-of-One edition has already been acquired by a private client and remains archived as a visual study.',
     deliverables: [
-      'Exhibition viewing room & catalog archive structure',
-      'Plate inspection drawer and curatorial essay layout',
-      'Balanced limestone white and deep ink palette',
+      'Business Link Page with booking CTA, hours/locations, and social directory',
+      'Clean neutral gray & alabaster typography',
       'One-of-One license — permanently retired',
     ],
     architectureNotes:
-      'Built around museum catalog proportions with uninterrupted plate framing and serene typographic cadence.',
+      'Structured around clear priority routing for bookings, studio address, and social channels.',
     previewImage: '/src/assets/images/edition_musee_archive_1795877624287.jpg',
     demoVideoUrl: null,
     soldAt: '2026-10-14T11:20:00.000Z',
     previewHtml: wrapPreviewDocument(
-      'Elias Thorne — Sculpting Form Archive',
+      'Maison Sol — Business Link Page',
       `
-      body { background: #f8f7f5; color: #18181b; }
-      .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; padding: 16px 28px; border-bottom: 1px solid #e5e5e5; background: #fff; font-size: 13px; position: sticky; top: 0; z-index: 10; }
-      .wrap { max-width: 900px; margin: 0 auto; padding: 40px 28px; }
-      h1 { font-size: clamp(26px, 4vw, 44px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 10px; }
-      .sub { font-size: 14px; color: #52525b; margin-bottom: 28px; }
-      .plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; }
-      .plate { background: #fff; border: 1px solid #e4e4e7; padding: 16px; text-align: left; }
-      .frame { height: 130px; background: #e4e4e7; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #52525b; }
-      .note { margin-top: 22px; padding: 18px; background: #fff; border: 1px solid #d4d4d8; font-size: 14px; color: #3f3f46; }
-      @media (max-width: 560px) {
-        .top { padding: 14px 16px; }
-        .wrap { padding: 24px 16px; }
-      }
+      body { background: #f6f6f7; color: #18181b; }
+      .wrap { max-width: 480px; margin: 0 auto; padding: 36px 18px; }
+      .box { background: #fff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 24px; }
+      .kicker { font-size: 11px; color: #71717d; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+      h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+      .sub { font-size: 13px; color: #52525e; margin-bottom: 20px; }
+      .btn { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 13px 15px; border: 1px solid #e4e4e7; border-radius: 11px; margin-bottom: 9px; font-size: 13px; font-weight: 500; text-align: left; }
+      .btn.primary { background: #111115; color: #fff; border-color: #111115; }
       `,
       `
-      <header class="top">
-        <strong>THORNE ARCHIVE</strong>
-        <span>Sculpting Form · Retrospective</span>
-      </header>
       <main class="wrap">
-        <h1>Studies in Basalt &amp; Void</h1>
-        <p class="sub">Select a catalog plate below to inspect curatorial exhibition notes.</p>
-        <section class="plates">
-          <button type="button" class="plate" data-note="Plate I: Carved Norwegian basalt monolith studying shadow transitions across midday light.">
-            <div class="frame">Plate I · Monolith</div>
-            <strong>Form No. I</strong>
-          </button>
-          <button type="button" class="plate" data-note="Plate II: Intersecting limestone planes balancing cantilevered mass over a narrow plinth.">
-            <div class="frame">Plate II · Plane</div>
-            <strong>Form No. II</strong>
-          </button>
-          <button type="button" class="plate" data-note="Plate III: Hollowed granite vessel exploring acoustic resonance inside gallery rooms.">
-            <div class="frame">Plate III · Resonance</div>
-            <strong>Form No. III</strong>
-          </button>
-        </section>
-        <div class="note" id="curatorial-note">Curatorial Note: Select any plate above to view exhibition provenance.</div>
+        <div class="box">
+          <p class="kicker">Business Link Directory</p>
+          <h1>Maison Sol</h1>
+          <p class="sub">Appointments, studio directions, and official channels.</p>
+          <button type="button" class="btn primary" data-info="Opening Appointment Booking"><span>Book a Private Visit</span><span>↗</span></button>
+          <button type="button" class="btn" data-info="Opening Flagship Location Map"><span>Casablanca Flagship Location</span><span>↗</span></button>
+          <button type="button" class="btn" data-info="Opening Official Instagram"><span>Instagram (@maisonsol)</span><span>↗</span></button>
+          <button type="button" class="btn" data-info="Opening WhatsApp Concierge"><span>WhatsApp Concierge</span><span>↗</span></button>
+          <p id="biz-info" style="margin-top:12px; font-size:12px; color:#52525e;"></p>
+        </div>
       </main>
       `,
       `
-      const noteEl = document.getElementById('curatorial-note');
-      document.querySelectorAll('[data-note]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          noteEl.textContent = btn.getAttribute('data-note');
-        });
-      });
+      const el = document.getElementById('biz-info');
+      document.querySelectorAll('[data-info]').forEach(b => b.addEventListener('click', () => { el.textContent = b.getAttribute('data-info'); }));
       `
     ),
   },

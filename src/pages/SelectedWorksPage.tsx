@@ -19,9 +19,8 @@ const SelectedWorkCard: React.FC<{ work: SelectedWork; index: number }> = ({ wor
   return (
     <article className="optical-glass-surface rounded-3xl p-4 sm:p-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-        {/* Large Visual / Video Preview */}
         <div className="lg:col-span-7">
-          <div className="relative overflow-hidden rounded-2xl border border-[#111115]/[0.07] bg-[#F5F3FF] aspect-[16/10]">
+          <div className="relative overflow-hidden rounded-2xl border border-[#111115]/[0.07] bg-[#F4F4F6] aspect-[16/10]">
             {showVideo && resolvedVideo ? (
               <video
                 src={resolvedVideo}
@@ -35,7 +34,7 @@ const SelectedWorkCard: React.FC<{ work: SelectedWork; index: number }> = ({ wor
                 {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
                 <img
                   src={resolvedImage}
-                  alt={`${work.title} client website preview`}
+                  alt={`${work.title} digital profile preview`}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -44,8 +43,8 @@ const SelectedWorkCard: React.FC<{ work: SelectedWork; index: number }> = ({ wor
                 />
               </picture>
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F5F3FF] to-[#EDE9FE] p-8 text-center">
-                <span className="font-mono text-xs text-[#6D28D9]">{work.category}</span>
+              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#FAFAFB] to-[#E4E4E7] p-8 text-center">
+                <span className="font-mono text-xs text-[#52525E]">{work.category}</span>
                 <p className="mt-2 font-display text-2xl font-semibold text-[#111115]">
                   {work.title}
                 </p>
@@ -54,7 +53,6 @@ const SelectedWorkCard: React.FC<{ work: SelectedWork; index: number }> = ({ wor
           </div>
         </div>
 
-        {/* Clean Metadata & Visit Action */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
             <div className="flex items-center gap-2 text-[13px] text-[#52525E]">
@@ -80,7 +78,7 @@ const SelectedWorkCard: React.FC<{ work: SelectedWork; index: number }> = ({ wor
                 href={safeHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-[14px] font-medium text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#5B21B6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[14px] font-medium text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#27272F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
               >
                 <span>Visit Website</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -91,7 +89,7 @@ const SelectedWorkCard: React.FC<{ work: SelectedWork; index: number }> = ({ wor
               <button
                 type="button"
                 onClick={() => setShowVideo((prev) => !prev)}
-                className="optical-glass-button inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-medium text-[#111115] whitespace-nowrap hover:text-[#4C1D95]"
+                className="optical-glass-button inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-medium text-[#111115] whitespace-nowrap hover:text-black"
               >
                 {showVideo ? (
                   <>
@@ -143,7 +141,7 @@ export const SelectedWorksPage: React.FC = () => {
     <div className="optical-refraction-field bg-white min-h-[70vh]">
       <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
         <div className="border-b border-[#111115]/[0.07] pb-8">
-          <p className="text-[13px] font-medium text-[#6D28D9]">Client Archive</p>
+          <p className="text-[13px] font-medium text-[#52525E]">Client Archive</p>
           <h1
             className="mt-2 font-display font-semibold tracking-[-0.03em] text-[#111115] leading-[1.08]"
             style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
@@ -151,7 +149,7 @@ export const SelectedWorksPage: React.FC = () => {
             Selected Works
           </h1>
           <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-[#454552]">
-            Websites crafted by UNIQO for clients and approved for public showcase. Each commission reflects bespoke architecture and singular visual direction.
+            Link-in-Bio pages and digital profile websites created by UNIQO for clients and approved for public display.
           </p>
         </div>
 
@@ -173,25 +171,25 @@ export const SelectedWorksPage: React.FC = () => {
 
         {!loading && !error && works.length === 0 && (
           <div className="optical-glass-surface mt-10 rounded-3xl p-10 sm:p-14 text-center">
-            <p className="text-[13px] font-medium text-[#6D28D9]">Curated Portfolio</p>
+            <p className="text-[13px] font-medium text-[#52525E]">Curated Portfolio</p>
             <h2 className="mt-2 font-display text-[22px] font-semibold text-[#111115]">
-              No client works published yet
+              No client profile works published yet
             </h2>
             <p className="mx-auto mt-2.5 max-w-[50ch] text-[14px] leading-relaxed text-[#52525E]">
-              Client commissions approved for public display will appear here as they are published by the studio.
+              Client Link-in-Bio and digital profile pages approved for public presentation will appear here once published by the studio.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 to="/limited"
-                className="optical-glass-button inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] hover:text-[#4C1D95]"
+                className="optical-glass-button inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] hover:text-black"
               >
-                <span>Explore Limited Editions</span>
+                <span>Explore Profile Editions</span>
               </Link>
               <Link
                 to="/custom"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#5B21B6]"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#111115] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#27272F]"
               >
-                <span>Commission a Website</span>
+                <span>Commission a Link Page</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

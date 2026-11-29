@@ -167,14 +167,14 @@ export const SelectedWorksPanel: React.FC = () => {
             Selected Works Management
           </h2>
           <p className="mt-1 text-[14px] text-[#52525E]">
-            Publish, edit, reorder, and showcase real client websites approved for the public portfolio.
+            Publish, edit, reorder, and showcase real client Link-in-Bio and digital profile websites approved for the public portfolio.
           </p>
         </div>
 
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#5B21B6]"
+          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#27272F]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Add Client Project</span>
@@ -219,7 +219,7 @@ export const SelectedWorksPanel: React.FC = () => {
                       : null
                   );
                 }}
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -232,7 +232,7 @@ export const SelectedWorksPanel: React.FC = () => {
                 onChange={(e) =>
                   setEditing((prev) => (prev ? { ...prev, slug: slugify(e.target.value) } : null))
                 }
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 font-mono text-[13px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 font-mono text-[13px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -245,8 +245,8 @@ export const SelectedWorksPanel: React.FC = () => {
                 onChange={(e) =>
                   setEditing((prev) => (prev ? { ...prev, category: e.target.value } : null))
                 }
-                placeholder="e.g. Architecture Studio"
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+                placeholder="e.g. Creator Profile Website"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -260,7 +260,7 @@ export const SelectedWorksPanel: React.FC = () => {
                   setEditing((prev) => (prev ? { ...prev, websiteUrl: e.target.value } : null))
                 }
                 placeholder="https://client-website.com"
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
               />
             </div>
 
@@ -276,7 +276,7 @@ export const SelectedWorksPanel: React.FC = () => {
                       prev ? { ...prev, previewImageUrl: e.target.value } : null
                     )
                   }
-                  className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+                  className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#111115]"
                 />
                 <InlineMediaUploadButton
                   kind="project_media"
@@ -302,7 +302,7 @@ export const SelectedWorksPanel: React.FC = () => {
                       prev ? { ...prev, videoUrl: e.target.value || null } : null
                     )
                   }
-                  className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+                  className="min-w-0 flex-1 rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#111115]"
                 />
                 <InlineMediaUploadButton
                   kind="video"
@@ -328,7 +328,7 @@ export const SelectedWorksPanel: React.FC = () => {
                   prev ? { ...prev, shortDescription: e.target.value } : null
                 )
               }
-              className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#6D28D9]"
+              className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
             />
           </div>
 
@@ -341,7 +341,7 @@ export const SelectedWorksPanel: React.FC = () => {
                   onChange={(e) =>
                     setEditing((prev) => (prev ? { ...prev, published: e.target.checked } : null))
                   }
-                  className="h-4 w-4 accent-[#6D28D9]"
+                  className="h-4 w-4 accent-[#111115]"
                 />
                 <span>Published publicly</span>
               </label>
@@ -364,7 +364,7 @@ export const SelectedWorksPanel: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#6D28D9] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#5B21B6] disabled:opacity-60"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#111115] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#27272F] disabled:opacity-60"
             >
               <Check className="h-4 w-4" aria-hidden="true" />
               <span>{saving ? 'Saving…' : 'Save Project'}</span>
@@ -394,7 +394,7 @@ export const SelectedWorksPanel: React.FC = () => {
                   <img
                     src={resolveAssetUrl(work.previewImageUrl)}
                     alt={work.title}
-                    className="h-16 w-24 shrink-0 rounded-xl border border-[#111115]/[0.08] bg-[#F5F3FF] object-cover"
+                    className="h-16 w-24 shrink-0 rounded-xl border border-[#111115]/[0.08] bg-[#F4F4F6] object-cover"
                   />
                 )}
                 <div className="min-w-0">
@@ -403,7 +403,7 @@ export const SelectedWorksPanel: React.FC = () => {
                     <span>·</span>
                     <span>{work.category}</span>
                     <span>·</span>
-                    <span className={work.published ? 'font-medium text-[#5B21B6]' : 'text-[#71717D]'}>
+                    <span className={work.published ? 'font-medium text-[#111115]' : 'text-[#71717D]'}>
                       {work.published ? 'Published' : 'Draft'}
                     </span>
                   </div>
@@ -453,7 +453,7 @@ export const SelectedWorksPanel: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openEdit(work)}
-                  className="optical-glass-button inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#5B21B6]"
+                  className="optical-glass-button inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#111115]"
                 >
                   <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Edit</span>

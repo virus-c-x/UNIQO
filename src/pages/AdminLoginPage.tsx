@@ -76,7 +76,7 @@ export const AdminLoginPage: React.FC = () => {
         </div>
 
         <div className="optical-glass-surface rounded-3xl p-7 sm:p-8">
-          <div className="flex items-center gap-2 text-[12px] font-medium text-[#6D28D9]">
+          <div className="flex items-center gap-2 text-[12px] font-medium text-[#52525E]">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Private Studio Access</span>
           </div>
@@ -95,7 +95,7 @@ export const AdminLoginPage: React.FC = () => {
               <div className="skeleton-shimmer h-11 w-full rounded-xl" />
             </div>
           ) : !supabaseReady ? (
-            <div className="mt-6 rounded-2xl border border-[#6D28D9]/20 bg-[#F5F3FF]/70 p-4 text-[13px] leading-relaxed text-[#2E1065]">
+            <div className="mt-6 rounded-2xl border border-[#111115]/15 bg-[#F4F4F6] p-4 text-[13px] leading-relaxed text-[#111115]">
               <p className="font-semibold">Supabase environment variables not configured</p>
               <p className="mt-1.5 text-[#454552]">
                 Set <code className="font-mono text-[12px]">VITE_SUPABASE_URL</code> and{' '}
@@ -126,7 +126,7 @@ export const AdminLoginPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="owner@uniqo.studio"
-                  className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none focus:border-[#6D28D9]"
+                  className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none focus:border-[#111115]"
                 />
               </div>
 
@@ -144,14 +144,14 @@ export const AdminLoginPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none focus:border-[#6D28D9]"
+                  className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none focus:border-[#111115]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex min-h-[46px] w-full items-center justify-center rounded-xl bg-[#6D28D9] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#5B21B6] disabled:opacity-60"
+                className="flex min-h-[46px] w-full items-center justify-center rounded-xl bg-[#111115] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#27272F] disabled:opacity-60"
               >
                 {submitting ? 'Verifying…' : 'Sign In to Dashboard'}
               </button>

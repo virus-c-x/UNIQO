@@ -3,20 +3,20 @@ import { CheckCircle2, FileText, Plus, Trash2, Upload } from 'lucide-react';
 import { ApiError, submitCustomRequest } from '../lib/api';
 import type { ContactMethod, CustomRequestResponse, PaymentMethod } from '../types/studio';
 
-const WEBSITE_TYPES = [
-  'Brand & Editorial',
-  'Product & Commerce',
-  'Studio & Portfolio',
-  'SaaS & Web App',
-  'Architecture & Gallery',
+const PROFILE_TYPES = [
+  'Personal Link-in-Bio Websites',
+  'Creator & Influencer Profile Websites',
+  'Professional Digital Profile Pages',
+  'Business Link Pages',
+  'Custom Link-in-Bio Designs',
   'Other',
 ] as const;
 
 const BUDGET_RANGES = [
-  'Under $3,000',
-  '$3,000 – $6,000',
-  '$6,000 – $12,000',
-  '$12,000+',
+  'Under $800',
+  '$800 – $1,500',
+  '$1,500 – $2,500',
+  '$2,500+',
   'Custom',
 ] as const;
 
@@ -41,7 +41,7 @@ function formatBytes(bytes: number): string {
 export const CustomRequestPage: React.FC = () => {
   const [clientName, setClientName] = useState('');
   const [websiteName, setWebsiteName] = useState('');
-  const [websiteType, setWebsiteType] = useState<string>('Brand & Editorial');
+  const [websiteType, setWebsiteType] = useState<string>('Personal Link-in-Bio Websites');
   const [customWebsiteType, setCustomWebsiteType] = useState('');
   const [ideaDescription, setIdeaDescription] = useState('');
   const [referenceWebsites, setReferenceWebsites] = useState<string[]>(['']);
@@ -127,12 +127,12 @@ export const CustomRequestPage: React.FC = () => {
 
   const contactPlaceholder =
     contactMethod === 'Email'
-      ? 'name@company.com'
+      ? 'name@domain.com'
       : contactMethod === 'Telegram'
         ? '@username'
         : contactMethod === 'Other'
           ? 'Specify platform and handle'
-          : '+1 000 000 0000';
+          : '+212 700 000 000';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -142,13 +142,13 @@ export const CustomRequestPage: React.FC = () => {
       errors.clientName = 'Please enter your name.';
     }
     if (websiteName.trim().length < 2) {
-      errors.websiteName = 'Please enter a website or brand name.';
+      errors.websiteName = 'Please enter your profile handle, name, or brand.';
     }
     if (resolvedWebsiteType.length < 2) {
-      errors.websiteType = 'Please select or specify a website type.';
+      errors.websiteType = 'Please select or specify a Link-in-Bio type.';
     }
     if (ideaDescription.trim().length < 20) {
-      errors.ideaDescription = 'Please describe your website idea (minimum 20 characters).';
+      errors.ideaDescription = 'Please describe your profile concept and links (minimum 20 characters).';
     }
     const cleanRefs = referenceWebsites.map((r) => r.trim()).filter(Boolean);
     for (const refUrl of cleanRefs) {
@@ -221,7 +221,7 @@ export const CustomRequestPage: React.FC = () => {
     setConfirmation(null);
     setClientName('');
     setWebsiteName('');
-    setWebsiteType('Brand & Editorial');
+    setWebsiteType('Personal Link-in-Bio Websites');
     setCustomWebsiteType('');
     setIdeaDescription('');
     setReferenceWebsites(['']);
@@ -240,15 +240,15 @@ export const CustomRequestPage: React.FC = () => {
     <div className="optical-refraction-field bg-white">
       <div className="mx-auto max-w-[920px] px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
         <div className="border-b border-[#111115]/[0.07] pb-8">
-          <p className="text-[13px] font-medium text-[#6D28D9]">Bespoke Studio Commission</p>
+          <p className="text-[13px] font-medium text-[#52525E]">Custom Link-in-Bio Commission</p>
           <h1
             className="mt-2 font-display font-semibold tracking-[-0.03em] text-[#111115] leading-[1.08]"
             style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
           >
-            Create your custom website
+            Commission a custom Link-in-Bio website
           </h1>
           <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-[#454552]">
-            Share your direction, references, and preferred communication channel. Every custom commission is designed from a blank canvas exclusively for you.
+            Share your identity, primary links, aesthetic references, and preferred reply channel. Every custom Link-in-Bio or digital profile page is crafted from scratch for you alone.
           </p>
         </div>
 
@@ -258,10 +258,10 @@ export const CustomRequestPage: React.FC = () => {
             className="optical-glass-surface mt-10 rounded-2xl p-8 sm:p-10"
           >
             <div className="flex items-start gap-3.5">
-              <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#6D28D9]" />
+              <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#111115]" />
               <div>
                 <h2 className="font-display text-[24px] font-semibold text-[#111115]">
-                  Custom brief received
+                  Custom profile brief received
                 </h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-[#454552]">
                   {confirmation.message}
@@ -269,7 +269,7 @@ export const CustomRequestPage: React.FC = () => {
                 <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2 border-t border-[#111115]/[0.07] pt-5 text-[13px] text-[#52525E]">
                   <span>
                     Reference:{' '}
-                    <strong className="font-mono text-[#4C1D95]">{confirmation.referenceId}</strong>
+                    <strong className="font-mono text-[#111115]">{confirmation.referenceId}</strong>
                   </span>
                   <span>
                     Attached files:{' '}
@@ -281,7 +281,7 @@ export const CustomRequestPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={resetForNewRequest}
-                  className="optical-glass-button mt-6 inline-flex min-h-[42px] items-center rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] hover:text-[#4C1D95]"
+                  className="optical-glass-button mt-6 inline-flex min-h-[42px] items-center rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] hover:text-black"
                 >
                   Submit Another Brief
                 </button>
@@ -299,24 +299,23 @@ export const CustomRequestPage: React.FC = () => {
               </div>
             )}
 
-            {/* Section 1: Project Identity */}
             <section className="space-y-6">
               <h2 className="font-display text-[18px] font-semibold text-[#111115]">
-                01. Project Identity
+                01. Profile Identity &amp; Format
               </h2>
 
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label htmlFor="custom-client-name" className="block text-[13px] font-medium text-[#111115]">
-                    Client Name
+                    Your Name
                   </label>
                   <input
                     id="custom-client-name"
                     type="text"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
-                    placeholder="Your full name"
-                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                    placeholder="Full name"
+                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                   />
                   {fieldErrors.clientName && (
                     <p className="mt-1.5 text-[12px] text-red-700">{fieldErrors.clientName}</p>
@@ -325,15 +324,15 @@ export const CustomRequestPage: React.FC = () => {
 
                 <div>
                   <label htmlFor="custom-website-name" className="block text-[13px] font-medium text-[#111115]">
-                    Website Name
+                    Profile Name or Handle
                   </label>
                   <input
                     id="custom-website-name"
                     type="text"
                     value={websiteName}
                     onChange={(e) => setWebsiteName(e.target.value)}
-                    placeholder="Brand, studio, or product name"
-                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                    placeholder="e.g. @handle, personal name, or business name"
+                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                   />
                   {fieldErrors.websiteName && (
                     <p className="mt-1.5 text-[12px] text-red-700">{fieldErrors.websiteName}</p>
@@ -343,10 +342,10 @@ export const CustomRequestPage: React.FC = () => {
 
               <div>
                 <span className="block text-[13px] font-medium text-[#111115]">
-                  Website Type
+                  Link-in-Bio / Profile Category
                 </span>
-                <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                  {WEBSITE_TYPES.map((typeOption) => {
+                <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+                  {PROFILE_TYPES.map((typeOption) => {
                     const selected = websiteType === typeOption;
                     return (
                       <button
@@ -356,8 +355,8 @@ export const CustomRequestPage: React.FC = () => {
                         aria-pressed={selected}
                         className={`min-h-[44px] rounded-xl px-3.5 py-2.5 text-left text-[13px] font-medium transition-colors ${
                           selected
-                            ? 'bg-[#6D28D9] text-white'
-                            : 'optical-glass-button text-[#27272F] hover:text-[#4C1D95]'
+                            ? 'bg-[#111115] text-white'
+                            : 'optical-glass-button text-[#27272F] hover:text-black'
                         }`}
                       >
                         {typeOption}
@@ -369,15 +368,15 @@ export const CustomRequestPage: React.FC = () => {
                 {websiteType === 'Other' && (
                   <div className="mt-3">
                     <label htmlFor="custom-website-type-other" className="sr-only">
-                      Specify website type
+                      Specify Link-in-Bio type
                     </label>
                     <input
                       id="custom-website-type-other"
                       type="text"
                       value={customWebsiteType}
                       onChange={(e) => setCustomWebsiteType(e.target.value)}
-                      placeholder="Specify the type of website you need"
-                      className="w-full rounded-xl border border-[#6D28D9]/40 bg-[#FCFBFE] px-4 py-2.5 text-[14px] text-[#111115] outline-none focus:border-[#6D28D9]"
+                      placeholder="Specify the Link-in-Bio or digital profile format you need"
+                      className="w-full rounded-xl border border-[#111115]/30 bg-[#FAFAFB] px-4 py-2.5 text-[14px] text-[#111115] outline-none focus:border-[#111115]"
                     />
                   </div>
                 )}
@@ -389,15 +388,15 @@ export const CustomRequestPage: React.FC = () => {
 
               <div>
                 <label htmlFor="custom-idea" className="block text-[13px] font-medium text-[#111115]">
-                  Website Idea &amp; Description
+                  Bio Concept, Links &amp; Sections
                 </label>
                 <textarea
                   id="custom-idea"
                   rows={5}
                   value={ideaDescription}
                   onChange={(e) => setIdeaDescription(e.target.value)}
-                  placeholder="Describe your concept, key pages, audience, aesthetic direction, and required functionality…"
-                  className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] leading-relaxed text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                  placeholder="Describe your bio text, social/external links to feature, primary actions (booking, press kit, direct contact), and preferred aesthetic…"
+                  className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] leading-relaxed text-[#111115] outline-none transition-colors focus:border-[#111115]"
                 />
                 {fieldErrors.ideaDescription && (
                   <p className="mt-1.5 text-[12px] text-red-700">{fieldErrors.ideaDescription}</p>
@@ -405,22 +404,21 @@ export const CustomRequestPage: React.FC = () => {
               </div>
             </section>
 
-            {/* Section 2: References & Visual Files */}
             <section className="space-y-6 border-t border-[#111115]/[0.07] pt-8">
               <h2 className="font-display text-[18px] font-semibold text-[#111115]">
-                02. References &amp; Attachments
+                02. Inspiration Links &amp; Visual Assets
               </h2>
 
               <div>
                 <div className="flex items-center justify-between">
                   <label className="block text-[13px] font-medium text-[#111115]">
-                    Reference Websites <span className="font-normal text-[#71717D]">(optional)</span>
+                    Social Profiles or Reference Links <span className="font-normal text-[#71717D]">(optional)</span>
                   </label>
                   {referenceWebsites.length < 5 && (
                     <button
                       type="button"
                       onClick={addRefUrlField}
-                      className="inline-flex min-h-[36px] items-center gap-1 text-[13px] font-medium text-[#6D28D9] hover:text-[#4C1D95]"
+                      className="inline-flex min-h-[36px] items-center gap-1 text-[13px] font-medium text-[#111115] hover:text-[#52525E]"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Add Link</span>
@@ -433,11 +431,11 @@ export const CustomRequestPage: React.FC = () => {
                     <div key={idx} className="flex items-center gap-2">
                       <input
                         type="url"
-                        aria-label={`Reference website URL ${idx + 1}`}
+                        aria-label={`Reference URL ${idx + 1}`}
                         value={url}
                         onChange={(e) => updateRefUrl(idx, e.target.value)}
-                        placeholder="https://example.com"
-                        className="w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-2.5 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                        placeholder="https://instagram.com/yourhandle or inspiration URL"
+                        className="w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-2.5 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                       />
                       {referenceWebsites.length > 1 && (
                         <button
@@ -459,7 +457,7 @@ export const CustomRequestPage: React.FC = () => {
 
               <div>
                 <span className="block text-[13px] font-medium text-[#111115]">
-                  Reference Images or Files{' '}
+                  Profile Photos, Logos, or Moodboards{' '}
                   <span className="font-normal text-[#71717D]">
                     (optional · PNG, JPG, WEBP, PDF · max 5 files, 5 MB each)
                   </span>
@@ -495,12 +493,12 @@ export const CustomRequestPage: React.FC = () => {
 
                   <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDE9FE]/80 text-[#5B21B6]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F6] text-[#111115]">
                         <Upload className="h-4 w-4" aria-hidden="true" />
                       </div>
                       <div>
                         <p className="text-[14px] font-medium text-[#111115]">
-                          Drop moodboards, sketches, or brand briefs here
+                          Drop profile portraits, logos, or layout references here
                         </p>
                         <p className="text-[12px] text-[#71717D]">
                           Files are stored privately and never exposed publicly.
@@ -511,7 +509,7 @@ export const CustomRequestPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="optical-glass-button min-h-[40px] shrink-0 rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] hover:text-[#4C1D95]"
+                      className="optical-glass-button min-h-[40px] shrink-0 rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] hover:text-black"
                     >
                       Select Files
                     </button>
@@ -525,7 +523,7 @@ export const CustomRequestPage: React.FC = () => {
                           className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-[13px]"
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
-                            <FileText className="h-4 w-4 shrink-0 text-[#6D28D9]" aria-hidden="true" />
+                            <FileText className="h-4 w-4 shrink-0 text-[#111115]" aria-hidden="true" />
                             <span className="truncate font-medium text-[#111115]">{file.name}</span>
                             <span className="shrink-0 font-mono text-[12px] tabular-nums text-[#71717D]">
                               {formatBytes(file.size)}
@@ -551,7 +549,6 @@ export const CustomRequestPage: React.FC = () => {
               </div>
             </section>
 
-            {/* Section 3: Budget, Location & Contact */}
             <section className="space-y-6 border-t border-[#111115]/[0.07] pt-8">
               <h2 className="font-display text-[18px] font-semibold text-[#111115]">
                 03. Scope, Contact &amp; Payment
@@ -572,8 +569,8 @@ export const CustomRequestPage: React.FC = () => {
                         aria-pressed={selected}
                         className={`min-h-[40px] rounded-xl px-3.5 py-2 text-[13px] font-medium transition-colors ${
                           selected
-                            ? 'bg-[#6D28D9] text-white'
-                            : 'optical-glass-button text-[#27272F] hover:text-[#4C1D95]'
+                            ? 'bg-[#111115] text-white'
+                            : 'optical-glass-button text-[#27272F] hover:text-black'
                         }`}
                       >
                         {range}
@@ -592,8 +589,8 @@ export const CustomRequestPage: React.FC = () => {
                       type="text"
                       value={customBudget}
                       onChange={(e) => setCustomBudget(e.target.value)}
-                      placeholder="Enter expected budget (e.g. $8,500 USD)"
-                      className="w-full rounded-xl border border-[#6D28D9]/40 bg-[#FCFBFE] px-4 py-2.5 text-[14px] text-[#111115] outline-none focus:border-[#6D28D9]"
+                      placeholder="Enter expected budget (e.g. $1,200 USD)"
+                      className="w-full rounded-xl border border-[#111115]/30 bg-[#FAFAFB] px-4 py-2.5 text-[14px] text-[#111115] outline-none focus:border-[#111115]"
                     />
                   </div>
                 )}
@@ -609,8 +606,8 @@ export const CustomRequestPage: React.FC = () => {
                     type="text"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    placeholder="e.g. Switzerland"
-                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                    placeholder="e.g. Morocco"
+                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                   />
                   {fieldErrors.country && (
                     <p className="mt-1.5 text-[12px] text-red-700">{fieldErrors.country}</p>
@@ -627,7 +624,7 @@ export const CustomRequestPage: React.FC = () => {
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
                     placeholder={contactPlaceholder}
-                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                   />
                   {fieldErrors.contactInfo && (
                     <p className="mt-1.5 text-[12px] text-red-700">{fieldErrors.contactInfo}</p>
@@ -650,8 +647,8 @@ export const CustomRequestPage: React.FC = () => {
                         aria-pressed={selected}
                         className={`min-h-[40px] rounded-xl px-3.5 py-2 text-[13px] font-medium transition-colors ${
                           selected
-                            ? 'bg-[#6D28D9] text-white'
-                            : 'optical-glass-button text-[#27272F] hover:text-[#4C1D95]'
+                            ? 'bg-[#111115] text-white'
+                            : 'optical-glass-button text-[#27272F] hover:text-black'
                         }`}
                       >
                         {method}
@@ -676,8 +673,8 @@ export const CustomRequestPage: React.FC = () => {
                         aria-pressed={selected}
                         className={`min-h-[44px] rounded-xl px-3 py-2 text-[13px] font-medium transition-colors ${
                           selected
-                            ? 'bg-[#6D28D9] text-white'
-                            : 'optical-glass-button text-[#27272F] hover:text-[#4C1D95]'
+                            ? 'bg-[#111115] text-white'
+                            : 'optical-glass-button text-[#27272F] hover:text-black'
                         }`}
                       >
                         {pm}
@@ -690,13 +687,13 @@ export const CustomRequestPage: React.FC = () => {
 
             <div className="flex flex-col items-start justify-between gap-4 border-t border-[#111115]/[0.07] pt-8 sm:flex-row sm:items-center">
               <p className="text-[13px] text-[#52525E]">
-                All project briefs and uploaded files remain strictly confidential.
+                All Link-in-Bio briefs and uploaded files remain strictly confidential.
               </p>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#6D28D9] px-7 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#5B21B6] disabled:opacity-60 sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#111115] px-7 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#27272F] disabled:opacity-60 sm:w-auto"
               >
                 {submitting ? 'Submitting Brief…' : 'Submit Custom Request'}
               </button>

@@ -173,7 +173,7 @@ export const RequestsPanel: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search client name, ref ID, website…"
-            className="w-full rounded-xl border border-[#111115]/[0.12] bg-white py-2.5 pl-10 pr-4 text-[13px] outline-none focus:border-[#6D28D9]"
+            className="w-full rounded-xl border border-[#111115]/[0.12] bg-white py-2.5 pl-10 pr-4 text-[13px] outline-none focus:border-[#111115]"
           />
         </div>
 
@@ -228,12 +228,12 @@ export const RequestsPanel: React.FC = () => {
                   onClick={() => selectRequest(req)}
                   className={`w-full rounded-2xl p-4 text-left transition-colors ${
                     active
-                      ? 'border border-[#6D28D9]/40 bg-[#F5F3FF]'
-                      : 'optical-glass-surface hover:border-[#6D28D9]/25'
+                      ? 'border border-[#111115]/35 bg-[#F4F4F6]'
+                      : 'optical-glass-surface hover:border-[#111115]/25'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="font-mono text-[#5B21B6]">{req.referenceId}</span>
+                    <span className="font-mono text-[#111115]">{req.referenceId}</span>
                     <span className="font-medium text-[#52525E]">{req.status}</span>
                   </div>
                   <p className="mt-1 font-display text-[16px] font-semibold text-[#111115]">
@@ -256,7 +256,7 @@ export const RequestsPanel: React.FC = () => {
             <div className="optical-glass-surface space-y-5 rounded-2xl p-6 lg:col-span-7">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#111115]/[0.07] pb-4">
                 <div>
-                  <p className="font-mono text-[12px] text-[#6D28D9]">
+                  <p className="font-mono text-[12px] text-[#52525E]">
                     {activeRequest.referenceId} · {activeRequest.requestType.toUpperCase()}
                   </p>
                   <h3 className="mt-1 font-display text-[22px] font-semibold text-[#111115]">
@@ -274,7 +274,7 @@ export const RequestsPanel: React.FC = () => {
                     onChange={(e) =>
                       handleStatusChange(activeRequest, e.target.value as RequestStatus)
                     }
-                    className="min-h-[38px] rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-1.5 text-[13px] font-medium outline-none focus:border-[#6D28D9]"
+                    className="min-h-[38px] rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-1.5 text-[13px] font-medium outline-none focus:border-[#111115]"
                   >
                     {STATUS_OPTIONS.map((st) => (
                       <option key={st} value={st}>
@@ -375,7 +375,7 @@ export const RequestsPanel: React.FC = () => {
                             href={url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#5B21B6] hover:underline break-all"
+                            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#111115] hover:underline break-all"
                           >
                             <span>{url}</span>
                             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -404,7 +404,7 @@ export const RequestsPanel: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleDownloadAttachment(file.storagePath)}
-                          className="optical-glass-button inline-flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1 text-[12px] font-medium text-[#5B21B6]"
+                          className="optical-glass-button inline-flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1 text-[12px] font-medium text-[#111115]"
                         >
                           <Download className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Open</span>
@@ -424,13 +424,13 @@ export const RequestsPanel: React.FC = () => {
                   value={notesDraft}
                   onChange={(e) => setNotesDraft(e.target.value)}
                   placeholder="Private notes about client follow-up or project status…"
-                  className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[13px] outline-none focus:border-[#6D28D9]"
+                  className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2.5 text-[13px] outline-none focus:border-[#111115]"
                 />
                 <button
                   type="button"
                   disabled={savingNotes}
                   onClick={handleSaveNotes}
-                  className="optical-glass-button mt-2.5 min-h-[38px] rounded-xl px-4 py-1.5 text-[12px] font-medium text-[#111115] hover:text-[#4C1D95] disabled:opacity-60"
+                  className="optical-glass-button mt-2.5 min-h-[38px] rounded-xl px-4 py-1.5 text-[12px] font-medium text-[#111115] hover:text-[#52525E] disabled:opacity-60"
                 >
                   {savingNotes ? 'Saving Notes…' : 'Save Internal Notes'}
                 </button>

@@ -49,7 +49,7 @@ export const Footer: React.FC = memo(() => {
                   href={settings.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#5B21B6] transition-colors whitespace-nowrap"
+                  className="hover:text-[#111115] transition-colors whitespace-nowrap"
                 >
                   WhatsApp: {settings.whatsappDisplay}
                 </a>
@@ -59,7 +59,7 @@ export const Footer: React.FC = memo(() => {
                   href={settings.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#5B21B6] transition-colors whitespace-nowrap"
+                  className="hover:text-[#111115] transition-colors whitespace-nowrap"
                 >
                   Instagram: {settings.instagramHandle}
                 </a>
@@ -69,7 +69,7 @@ export const Footer: React.FC = memo(() => {
                   href={settings.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#5B21B6] transition-colors whitespace-nowrap"
+                  className="hover:text-[#111115] transition-colors whitespace-nowrap"
                 >
                   GitHub
                 </a>

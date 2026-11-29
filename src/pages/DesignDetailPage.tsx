@@ -51,7 +51,7 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
       })
       .catch((err: unknown) => {
         if (!active) return;
-        setError(err instanceof Error ? err.message : 'Unable to load this edition.');
+        setError(err instanceof Error ? err.message : 'Unable to load this profile edition.');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -64,12 +64,12 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
 
   const contactPlaceholder =
     contactMethod === 'Email'
-      ? 'name@company.com'
+      ? 'name@domain.com'
       : contactMethod === 'Telegram'
         ? '@username'
         : contactMethod === 'Other'
           ? 'Specify channel and handle'
-          : '+1 000 000 0000';
+          : '+212 700 000 000';
 
   const handlePurchaseSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -160,14 +160,14 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
     return (
       <div className="mx-auto max-w-[760px] px-5 py-20 text-center sm:px-8">
         <h1 className="font-display text-2xl font-semibold text-[#111115]">
-          {error || 'Edition not found'}
+          {error || 'Profile edition not found'}
         </h1>
         <p className="mt-2 text-[15px] text-[#52525E]">
           The requested edition could not be located in the UNIQO catalog.
         </p>
         <Link
           to="/limited"
-          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#5B21B6]"
+          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#27272F]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Limited Editions</span>
@@ -183,19 +183,17 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
       <div className="mx-auto max-w-[1200px] px-5 pt-8 pb-20 sm:px-8 sm:pt-12 sm:pb-24">
         <Link
           to="/limited"
-          className="optical-glass-button inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-[13px] font-medium text-[#27272F] hover:text-[#4C1D95]"
+          className="optical-glass-button inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-[13px] font-medium text-[#27272F] hover:text-black"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to Limited</span>
         </Link>
 
         <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Preview Stage */}
           <div className="lg:col-span-8">
             <InteractivePreviewFrame design={design} />
           </div>
 
-          {/* Edition Details & Acquisition Optical Glass Panel */}
           <aside className="optical-glass-surface rounded-2xl p-6 sm:p-7 lg:col-span-4">
             <div className="flex items-center justify-between gap-3 text-[13px]">
               <span className="font-mono tabular-nums text-[#71717D]">
@@ -203,13 +201,13 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 font-medium ${
-                  isSold ? 'text-[#71717D]' : 'text-[#5B21B6]'
+                  isSold ? 'text-[#71717D]' : 'text-[#111115]'
                 }`}
               >
                 <span
                   aria-hidden="true"
                   className={`h-1.5 w-1.5 rotate-45 ${
-                    isSold ? 'bg-[#A1A1AA]' : 'bg-[#6D28D9]'
+                    isSold ? 'bg-[#A1A1AA]' : 'bg-[#111115]'
                   }`}
                 />
                 {design.status}
@@ -238,7 +236,7 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
                   <li key={item} className="flex items-start gap-2">
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#6D28D9]"
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#111115]"
                     />
                     <span>{item}</span>
                   </li>
@@ -249,14 +247,14 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
             {confirmation && (
               <div
                 role="status"
-                className="mt-6 rounded-xl border border-[#6D28D9]/25 bg-[#F5F3FF]/80 p-4 text-[13px] text-[#2E1065]"
+                className="mt-6 rounded-xl border border-[#111115]/15 bg-[#F4F4F6] p-4 text-[13px] text-[#111115]"
               >
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6D28D9]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#111115]" />
                   <div>
                     <p className="font-semibold">Acquisition confirmed</p>
-                    <p className="mt-1 leading-relaxed">{confirmation.message}</p>
-                    <p className="mt-2 font-mono text-[12px] text-[#5B21B6]">
+                    <p className="mt-1 leading-relaxed text-[#3F3F46]">{confirmation.message}</p>
+                    <p className="mt-2 font-mono text-[12px] text-[#111115]">
                       Reference: {confirmation.referenceId}
                     </p>
                   </div>
@@ -275,7 +273,7 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
                   type="button"
                   onClick={() => setPurchaseOpen((prev) => !prev)}
                   aria-expanded={purchaseOpen}
-                  className="flex min-h-[46px] w-full items-center justify-center rounded-xl bg-[#6D28D9] px-5 py-3 text-[14px] font-medium text-white transition-colors duration-200 hover:bg-[#5B21B6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+                  className="flex min-h-[46px] w-full items-center justify-center rounded-xl bg-[#111115] px-5 py-3 text-[14px] font-medium text-white transition-colors duration-200 hover:bg-[#27272F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
                 >
                   {purchaseOpen ? 'Hide Purchase Form' : 'Request Purchase'}
                 </button>
@@ -289,7 +287,7 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
                 className="mt-6 space-y-4 border-t border-[#111115]/[0.08] pt-6"
               >
                 <p className="text-[13px] leading-relaxed text-[#52525E]">
-                  Submitting confirms your One-of-One acquisition request and immediately locks this edition so it cannot be sold to another client.
+                  Submitting confirms your One-of-One acquisition request and immediately locks this Link-in-Bio edition so it can never be sold to another client.
                 </p>
 
                 {submitError && (
@@ -311,7 +309,7 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="Full name"
-                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white/90 px-3.5 py-2.5 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white/90 px-3.5 py-2.5 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                   />
                   {fieldErrors.clientName && (
                     <p className="mt-1 text-[12px] text-red-700">{fieldErrors.clientName}</p>
@@ -327,8 +325,8 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
                     type="text"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    placeholder="e.g. United Kingdom"
-                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white/90 px-3.5 py-2.5 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                    placeholder="e.g. Morocco"
+                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white/90 px-3.5 py-2.5 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                   />
                   {fieldErrors.country && (
                     <p className="mt-1 text-[12px] text-red-700">{fieldErrors.country}</p>
@@ -348,7 +346,7 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
                         aria-pressed={contactMethod === method}
                         className={`min-h-[36px] rounded-xl px-3 py-1.5 text-[12px] font-medium transition-colors ${
                           contactMethod === method
-                            ? 'bg-[#6D28D9] text-white'
+                            ? 'bg-[#111115] text-white'
                             : 'optical-glass-button text-[#454552]'
                         }`}
                       >
@@ -368,7 +366,7 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
                     placeholder={contactPlaceholder}
-                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white/90 px-3.5 py-2.5 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white/90 px-3.5 py-2.5 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                   />
                   {fieldErrors.contactInfo && (
                     <p className="mt-1 text-[12px] text-red-700">{fieldErrors.contactInfo}</p>
@@ -388,7 +386,7 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
                         aria-pressed={paymentMethod === pm}
                         className={`min-h-[38px] rounded-xl px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
                           paymentMethod === pm
-                            ? 'bg-[#6D28D9] text-white'
+                            ? 'bg-[#111115] text-white'
                             : 'optical-glass-button text-[#454552]'
                         }`}
                       >
@@ -400,22 +398,22 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
 
                 <div>
                   <label htmlFor="purchase-notes" className="block text-[13px] font-medium text-[#111115]">
-                    Notes <span className="font-normal text-[#71717D]">(optional)</span>
+                    Profile &amp; Links Notes <span className="font-normal text-[#71717D]">(optional)</span>
                   </label>
                   <textarea
                     id="purchase-notes"
                     rows={2}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Any handover or branding notes"
-                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white/90 px-3.5 py-2 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#6D28D9]"
+                    placeholder="Social handles, link priorities, or domain handle notes"
+                    className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white/90 px-3.5 py-2 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#6D28D9] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#5B21B6] disabled:opacity-60"
+                  className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#111115] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#27272F] disabled:opacity-60"
                 >
                   {submitting ? 'Confirming Acquisition…' : `Confirm One-of-One Request (${formatPrice(design.price)})`}
                 </button>

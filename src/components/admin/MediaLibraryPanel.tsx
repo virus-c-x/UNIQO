@@ -128,7 +128,7 @@ export const MediaLibraryPanel: React.FC = () => {
             aria-label="Upload asset category"
             value={uploadKind}
             onChange={(e) => setUploadKind(e.target.value as MediaAssetKind)}
-            className="min-h-[42px] rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#6D28D9]"
+            className="min-h-[42px] rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#111115]"
           >
             {ASSET_KINDS.map((k) => (
               <option key={k.value} value={k.value}>
@@ -150,7 +150,7 @@ export const MediaLibraryPanel: React.FC = () => {
             type="button"
             disabled={uploading}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#5B21B6] disabled:opacity-60"
+            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#27272F] disabled:opacity-60"
           >
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>{uploading ? 'Uploading…' : 'Upload Media'}</span>
@@ -172,7 +172,7 @@ export const MediaLibraryPanel: React.FC = () => {
           onClick={() => setFilterKind('all')}
           className={`min-h-[34px] rounded-xl px-3 py-1 text-[12px] font-medium ${
             filterKind === 'all'
-              ? 'bg-[#6D28D9] text-white'
+              ? 'bg-[#111115] text-white'
               : 'optical-glass-button text-[#52525E]'
           }`}
         >
@@ -185,7 +185,7 @@ export const MediaLibraryPanel: React.FC = () => {
             onClick={() => setFilterKind(k.value)}
             className={`min-h-[34px] rounded-xl px-3 py-1 text-[12px] font-medium ${
               filterKind === k.value
-                ? 'bg-[#6D28D9] text-white'
+                ? 'bg-[#111115] text-white'
                 : 'optical-glass-button text-[#52525E]'
             }`}
           >
@@ -211,7 +211,7 @@ export const MediaLibraryPanel: React.FC = () => {
             return (
               <article key={asset.id} className="optical-glass-surface flex flex-col justify-between rounded-2xl p-4">
                 <div>
-                  <div className="overflow-hidden rounded-xl border border-[#111115]/[0.07] bg-[#F5F3FF] aspect-[16/10]">
+                  <div className="overflow-hidden rounded-xl border border-[#111115]/[0.07] bg-[#F4F4F6] aspect-[16/10]">
                     {isVideo ? (
                       <video
                         src={asset.publicUrl}
@@ -246,7 +246,7 @@ export const MediaLibraryPanel: React.FC = () => {
                   >
                     {copiedId === asset.id ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#6D28D9]" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 text-[#111115]" aria-hidden="true" />
                         <span>Copied URL</span>
                       </>
                     ) : (
