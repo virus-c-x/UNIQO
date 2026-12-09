@@ -1,12 +1,14 @@
-import type {
-  CustomerRequestRecord,
-  DesignEdition,
-  MediaAsset,
-  MediaAssetKind,
-  RequestAttachment,
-  RequestStatus,
-  SelectedWork,
-  WebsiteSettings,
+import {
+  PROJECT_CATEGORIES,
+  type CustomerRequestRecord,
+  type DesignEdition,
+  type MediaAsset,
+  type MediaAssetKind,
+  type ProjectCategory,
+  type RequestAttachment,
+  type RequestStatus,
+  type SelectedWork,
+  type WebsiteSettings,
 } from '../types/studio';
 import { invalidateDesignCache, mapDesignRow, mapSelectedWorkRow } from './api';
 import { getSupabaseClient, isSupabaseConfigured } from './supabase';
@@ -103,6 +105,21 @@ export async function getVerifiedAdminSession(): Promise<AdminSessionInfo | null
 
 export async function saveWebsiteSettings(settings: WebsiteSettings): Promise<void> {
   const supabase = requireClient();
+  const navPayload = {
+    home: settings.navLabels.home,
+    limited: settings.navLabels.limited,
+    dining: settings.navLabels.dining,
+    selectedWorks: settings.navLabels.selectedWorks,
+    custom: settings.navLabels.custom,
+    about: settings.navLabels.about,
+    contact: settings.navLabels.contact,
+    __studio_ext: {
+      heroSlides: settings.heroSlides,
+      dining: settings.dining,
+      studioControls: settings.studioControls,
+    },
+  };
+
   const { error } = await supabase
     .from('website_settings')
     .upsert(
@@ -132,7 +149,7 @@ export async function saveWebsiteSettings(settings: WebsiteSettings): Promise<vo
         instagram_handle: settings.instagramHandle,
         instagram_url: settings.instagramUrl,
         github_url: settings.githubUrl,
-        nav_labels: settings.navLabels,
+        nav_labels: navPayload,
         footer_description: settings.footerDescription,
         footer_copyright: settings.footerCopyright,
         footer_tagline: settings.footerTagline,
@@ -271,7 +288,7 @@ export interface UpsertSelectedWorkInput {
   id?: string;
   slug: string;
   title: string;
-  category: string;
+  category: ProjectCategory;
   shortDescription: string;
   websiteUrl: string;
   previewImageUrl: string;
@@ -282,10 +299,14 @@ export interface UpsertSelectedWorkInput {
 
 export async function upsertSelectedWork(input: UpsertSelectedWorkInput): Promise<SelectedWork> {
   const supabase = requireClient();
+  const normalizedCategory: ProjectCategory = PROJECT_CATEGORIES.includes(input.category)
+    ? input.category
+    : 'PROFILE LINK';
+
   const payload = {
     slug: input.slug.trim(),
     title: input.title.trim(),
-    category: input.category.trim(),
+    category: normalizedCategory,
     short_description: input.shortDescription.trim(),
     website_url: input.websiteUrl.trim(),
     preview_image_url: input.previewImageUrl.trim(),

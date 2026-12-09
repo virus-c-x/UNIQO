@@ -5,6 +5,7 @@ import {
   Image as ImageIcon,
   Inbox,
   Layers,
+  LayoutDashboard,
   LogOut,
   Sliders,
 } from 'lucide-react';
@@ -15,16 +16,19 @@ import { RequestsPanel } from '../components/admin/RequestsPanel';
 import { SelectedWorksPanel } from '../components/admin/SelectedWorksPanel';
 import { SettingsContentPanel } from '../components/admin/SettingsContentPanel';
 import {
+  StudioOverviewPanel,
+  type StudioAdminSection,
+} from '../components/admin/StudioOverviewPanel';
+import {
   getVerifiedAdminSession,
   signOutAdmin,
   type AdminSessionInfo,
 } from '../lib/adminApi';
 import { Link, useRouter } from '../lib/router';
 
-type AdminSection = 'settings' | 'limited' | 'works' | 'media' | 'requests';
-
-const NAV_ITEMS: { id: AdminSection; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'settings', label: 'Settings & Content', icon: Sliders },
+const NAV_ITEMS: { id: StudioAdminSection; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: 'overview', label: 'Overview & Controls', icon: LayoutDashboard },
+  { id: 'settings', label: 'Content & Banners', icon: Sliders },
   { id: 'limited', label: 'Limited Editions', icon: Layers },
   { id: 'works', label: 'Selected Works', icon: Briefcase },
   { id: 'media', label: 'Media Library', icon: ImageIcon },
@@ -35,7 +39,7 @@ export const AdminDashboardPage: React.FC = () => {
   const { navigate } = useRouter();
   const [session, setSession] = useState<AdminSessionInfo | null>(null);
   const [checking, setChecking] = useState(true);
-  const [section, setSection] = useState<AdminSection>('limited');
+  const [section, setSection] = useState<StudioAdminSection>('overview');
 
   useEffect(() => {
     let active = true;
@@ -86,11 +90,14 @@ export const AdminDashboardPage: React.FC = () => {
             <span aria-hidden="true" className="text-[#D4D4D8]">
               /
             </span>
-            <span className="text-[13px] font-medium text-[#52525E]">Admin Studio</span>
+            <span className="text-[13px] font-medium text-[#52525E]">UNIQO STUDIO</span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-[12px] text-[#71717D] sm:inline">{session.email}</span>
+            <span className="hidden font-mono text-[11px] uppercase tracking-wider text-[#52525E] sm:inline">
+              {session.role}
+            </span>
+            <span className="hidden text-[12px] text-[#71717D] md:inline">{session.email}</span>
 
             <Link
               to="/"
@@ -145,6 +152,9 @@ export const AdminDashboardPage: React.FC = () => {
 
           {/* Main Management Workspace */}
           <section className="min-w-0 lg:col-span-9">
+            {section === 'overview' && (
+              <StudioOverviewPanel session={session} onNavigateSection={setSection} />
+            )}
             {section === 'settings' && <SettingsContentPanel />}
             {section === 'limited' && <LimitedManagerPanel />}
             {section === 'works' && <SelectedWorksPanel />}

@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage';
 
 const LimitedPage = lazy(() => import('./pages/LimitedPage'));
 const DesignDetailPage = lazy(() => import('./pages/DesignDetailPage'));
+const DiningPage = lazy(() => import('./pages/DiningPage'));
 const SelectedWorksPage = lazy(() => import('./pages/SelectedWorksPage'));
 const CustomRequestPage = lazy(() => import('./pages/CustomRequestPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -46,6 +47,8 @@ function AppLayout() {
   } else if (normalized.startsWith('/limited/')) {
     const slug = normalized.slice('/limited/'.length);
     content = slug ? <DesignDetailPage slug={decodeURIComponent(slug)} /> : <NotFoundPage />;
+  } else if (normalized === '/dining') {
+    content = <DiningPage />;
   } else if (normalized === '/selected-works') {
     content = <SelectedWorksPage />;
   } else if (normalized === '/custom') {

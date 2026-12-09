@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, Edit3, Eye, EyeOff, Plus, Trash2 } from 'lucide-react';
 import {
   deleteSelectedWorkAdmin,
@@ -7,7 +7,7 @@ import {
   type UpsertSelectedWorkInput,
 } from '../../lib/adminApi';
 import { resolveAssetUrl } from '../../lib/assets';
-import type { SelectedWork } from '../../types/studio';
+import { PROJECT_CATEGORIES, type ProjectCategory, type SelectedWork } from '../../types/studio';
 import { AdminNoticeBanner, ConfirmDialog, InlineMediaUploadButton } from './AdminShared';
 
 function slugify(value: string): string {
@@ -18,10 +18,19 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+function normalizeProjectCategory(raw: string): ProjectCategory {
+  return raw.trim().toUpperCase() === 'UNIQO DINING' ? 'UNIQO DINING' : 'PROFILE LINK';
+}
+
+function isAllowedCategory(raw: string): boolean {
+  const upper = raw.trim().toUpperCase();
+  return upper === 'PROFILE LINK' || upper === 'UNIQO DINING';
+}
+
 const EMPTY_WORK: UpsertSelectedWorkInput = {
   slug: '',
   title: '',
-  category: '',
+  category: 'PROFILE LINK',
   shortDescription: '',
   websiteUrl: '',
   previewImageUrl: '',
@@ -30,9 +39,12 @@ const EMPTY_WORK: UpsertSelectedWorkInput = {
   published: true,
 };
 
+type CategoryFilter = 'ALL' | ProjectCategory;
+
 export const SelectedWorksPanel: React.FC = () => {
   const [works, setWorks] = useState<SelectedWork[]>([]);
   const [loading, setLoading] = useState(true);
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
   const [editing, setEditing] = useState<UpsertSelectedWorkInput | null>(null);
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<SelectedWork | null>(null);
@@ -47,7 +59,7 @@ export const SelectedWorksPanel: React.FC = () => {
     } catch (err: unknown) {
       setNotice({
         type: 'error',
-        message: err instanceof Error ? err.message : 'Unable to load Selected Works.',
+        message: err instanceof Error ? err.message : 'Unable to load projects.',
       });
     } finally {
       setLoading(false);
@@ -58,8 +70,20 @@ export const SelectedWorksPanel: React.FC = () => {
     void loadWorks();
   }, [loadWorks]);
 
+  const legacyCount = useMemo(
+    () => works.filter((w) => !isAllowedCategory(w.category)).length,
+    [works]
+  );
+
+  const filteredWorks = useMemo(() => {
+    if (categoryFilter === 'ALL') return works;
+    return works.filter((w) => normalizeProjectCategory(w.category) === categoryFilter);
+  }, [works, categoryFilter]);
+
   const openCreate = () => {
-    setEditing({ ...EMPTY_WORK, sortOrder: works.length + 1 });
+    const defaultCategory: ProjectCategory =
+      categoryFilter === 'UNIQO DINING' ? 'UNIQO DINING' : 'PROFILE LINK';
+    setEditing({ ...EMPTY_WORK, category: defaultCategory, sortOrder: works.length + 1 });
     setNotice(null);
   };
 
@@ -68,7 +92,7 @@ export const SelectedWorksPanel: React.FC = () => {
       id: w.id,
       slug: w.slug,
       title: w.title,
-      category: w.category,
+      category: normalizeProjectCategory(w.category),
       shortDescription: w.shortDescription,
       websiteUrl: w.websiteUrl,
       previewImageUrl: w.previewImageUrl,
@@ -93,10 +117,13 @@ export const SelectedWorksPanel: React.FC = () => {
     setSaving(true);
     setNotice(null);
     try {
-      await upsertSelectedWork(editing);
+      await upsertSelectedWork({
+        ...editing,
+        category: normalizeProjectCategory(editing.category),
+      });
       setEditing(null);
       await loadWorks();
-      setNotice({ type: 'success', message: 'Selected Work saved.' });
+      setNotice({ type: 'success', message: 'Project saved.' });
     } catch (err: unknown) {
       setNotice({
         type: 'error',
@@ -111,6 +138,7 @@ export const SelectedWorksPanel: React.FC = () => {
     try {
       await upsertSelectedWork({
         ...work,
+        category: normalizeProjectCategory(work.category),
         published: !work.published,
       });
       await loadWorks();
@@ -130,6 +158,7 @@ export const SelectedWorksPanel: React.FC = () => {
     try {
       await upsertSelectedWork({
         ...work,
+        category: normalizeProjectCategory(work.category),
         sortOrder: work.sortOrder + delta,
       });
       await loadWorks();
@@ -164,10 +193,10 @@ export const SelectedWorksPanel: React.FC = () => {
       <div className="flex flex-col gap-4 border-b border-[#111115]/[0.07] pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-display text-[22px] font-semibold tracking-[-0.02em] text-[#111115]">
-            Selected Works Management
+            Selected Works &amp; DINING Projects
           </h2>
           <p className="mt-1 text-[14px] text-[#52525E]">
-            Publish, edit, reorder, and showcase real client Link-in-Bio and digital profile websites approved for the public portfolio.
+            Publish and organize projects under the two allowed categories: PROFILE LINK and UNIQO DINING.
           </p>
         </div>
 
@@ -189,11 +218,40 @@ export const SelectedWorksPanel: React.FC = () => {
         />
       )}
 
+      {legacyCount > 0 && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13px] text-amber-900">
+          {legacyCount} existing project{legacyCount > 1 ? 's use' : ' uses'} a legacy category name. Editing and saving updates them to PROFILE LINK or UNIQO DINING.
+        </div>
+      )}
+
+      {/* Category Filter Tabs */}
+      <div className="flex flex-wrap items-center gap-2">
+        {(['ALL', ...PROJECT_CATEGORIES] as const).map((tab) => {
+          const active = categoryFilter === tab;
+          const count =
+            tab === 'ALL'
+              ? works.length
+              : works.filter((w) => normalizeProjectCategory(w.category) === tab).length;
+          return (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setCategoryFilter(tab)}
+              className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
+                active ? 'bg-[#111115] text-white' : 'optical-glass-button text-[#27272F]'
+              }`}
+            >
+              {tab === 'ALL' ? 'All Projects' : tab} ({count})
+            </button>
+          );
+        })}
+      </div>
+
       {editing && (
         <form onSubmit={handleSave} className="optical-glass-surface space-y-5 rounded-2xl p-6">
           <div className="flex items-center justify-between border-b border-[#111115]/[0.07] pb-4">
             <h3 className="font-display text-[18px] font-semibold text-[#111115]">
-              {editing.id ? `Edit ${editing.title}` : 'New Selected Work'}
+              {editing.id ? `Edit ${editing.title}` : 'New Project'}
             </h3>
             <button
               type="button"
@@ -237,17 +295,29 @@ export const SelectedWorksPanel: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[12px] font-medium text-[#111115]">Category *</label>
-              <input
-                type="text"
+              <label htmlFor="project-category-select" className="block text-[12px] font-medium text-[#111115]">
+                Project Category *
+              </label>
+              <select
+                id="project-category-select"
                 required
                 value={editing.category}
                 onChange={(e) =>
-                  setEditing((prev) => (prev ? { ...prev, category: e.target.value } : null))
+                  setEditing((prev) =>
+                    prev ? { ...prev, category: e.target.value as ProjectCategory } : null
+                  )
                 }
-                placeholder="e.g. Creator Profile Website"
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
-              />
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] font-medium outline-none focus:border-[#111115]"
+              >
+                {PROJECT_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1 text-[11px] text-[#71717D]">
+                UNIQO DINING projects automatically appear on /dining.
+              </p>
             </div>
 
             <div>
@@ -378,13 +448,13 @@ export const SelectedWorksPanel: React.FC = () => {
           <div className="skeleton-shimmer h-20 w-full rounded-2xl" />
           <div className="skeleton-shimmer h-20 w-full rounded-2xl" />
         </div>
-      ) : works.length === 0 ? (
+      ) : filteredWorks.length === 0 ? (
         <div className="optical-glass-surface rounded-2xl p-10 text-center text-[14px] text-[#52525E]">
-          No Selected Works added yet. Click &quot;Add Client Project&quot; to publish your first approved client showcase.
+          No projects found in this category. Click &quot;Add Client Project&quot; to publish one.
         </div>
       ) : (
         <div className="space-y-3">
-          {works.map((work) => (
+          {filteredWorks.map((work) => (
             <div
               key={work.id}
               className="optical-glass-surface flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between"
@@ -401,7 +471,7 @@ export const SelectedWorksPanel: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#71717D]">
                     <span className="font-mono">Order {work.sortOrder}</span>
                     <span>·</span>
-                    <span>{work.category}</span>
+                    <span className="font-medium text-[#111115]">{work.category}</span>
                     <span>·</span>
                     <span className={work.published ? 'font-medium text-[#111115]' : 'text-[#71717D]'}>
                       {work.published ? 'Published' : 'Draft'}

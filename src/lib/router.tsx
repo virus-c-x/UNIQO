@@ -17,8 +17,21 @@ export function withBasePath(appPath: string): string {
   return `${BASE_PREFIX}${normalized}`;
 }
 
+function splitPathAndSearch(target: string): { path: string; search: string } {
+  const normalized = target.startsWith('/') ? target : `/${target}`;
+  const queryIndex = normalized.indexOf('?');
+  if (queryIndex === -1) {
+    return { path: normalized, search: '' };
+  }
+  return {
+    path: normalized.slice(0, queryIndex) || '/',
+    search: normalized.slice(queryIndex),
+  };
+}
+
 interface RouterContextValue {
   pathname: string;
+  search: string;
   navigate: (to: string) => void;
 }
 
@@ -29,10 +42,15 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === 'undefined') return '/';
     return stripBasePath(window.location.pathname || '/');
   });
+  const [search, setSearch] = useState<string>(() => {
+    if (typeof window === 'undefined') return '';
+    return window.location.search || '';
+  });
 
   useEffect(() => {
     const handlePopState = () => {
       setPathname(stripBasePath(window.location.pathname || '/'));
+      setSearch(window.location.search || '');
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -40,19 +58,20 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
 
   const navigate = useCallback(
     (to: string) => {
-      const normalized = to.startsWith('/') ? to : `/${to}`;
-      if (normalized === pathname) {
+      const { path: nextPath, search: nextSearch } = splitPathAndSearch(to);
+      if (nextPath === pathname && nextSearch === search) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
-      window.history.pushState({}, '', withBasePath(normalized));
-      setPathname(normalized);
+      window.history.pushState({}, '', withBasePath(`${nextPath}${nextSearch}`));
+      setPathname(nextPath);
+      setSearch(nextSearch);
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
-    [pathname]
+    [pathname, search]
   );
 
-  const value = useMemo(() => ({ pathname, navigate }), [pathname, navigate]);
+  const value = useMemo(() => ({ pathname, search, navigate }), [pathname, search, navigate]);
 
   return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;
 }

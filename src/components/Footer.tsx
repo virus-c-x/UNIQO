@@ -29,6 +29,11 @@ export const Footer: React.FC = memo(() => {
               <Link to="/limited" className="hover:text-[#111115] transition-colors whitespace-nowrap">
                 {settings.navLabels.limited}
               </Link>
+              {settings.studioControls.showDiningInNav !== false && (
+                <Link to="/dining" className="hover:text-[#111115] transition-colors whitespace-nowrap">
+                  {settings.navLabels.dining}
+                </Link>
+              )}
               <Link to="/selected-works" className="hover:text-[#111115] transition-colors whitespace-nowrap">
                 {settings.navLabels.selectedWorks}
               </Link>

@@ -1,6 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, FileText, Plus, Trash2, Upload } from 'lucide-react';
 import { ApiError, submitCustomRequest } from '../lib/api';
+import { Link, useRouter } from '../lib/router';
+import { useSettings } from '../lib/settingsContext';
 import type { ContactMethod, CustomRequestResponse, PaymentMethod } from '../types/studio';
 
 const PROFILE_TYPES = [
@@ -8,6 +10,7 @@ const PROFILE_TYPES = [
   'Creator & Influencer Profile Websites',
   'Professional Digital Profile Pages',
   'Business Link Pages',
+  'UNIQO DINING — QR Code Digital Menu',
   'Custom Link-in-Bio Designs',
   'Other',
 ] as const;
@@ -39,9 +42,15 @@ function formatBytes(bytes: number): string {
 }
 
 export const CustomRequestPage: React.FC = () => {
+  const { settings } = useSettings();
+  const { search } = useRouter();
+  const requestedDining = new URLSearchParams(search).get('service') === 'dining';
+
   const [clientName, setClientName] = useState('');
   const [websiteName, setWebsiteName] = useState('');
-  const [websiteType, setWebsiteType] = useState<string>('Personal Link-in-Bio Websites');
+  const [websiteType, setWebsiteType] = useState<string>(
+    requestedDining ? 'UNIQO DINING — QR Code Digital Menu' : 'Personal Link-in-Bio Websites'
+  );
   const [customWebsiteType, setCustomWebsiteType] = useState('');
   const [ideaDescription, setIdeaDescription] = useState('');
   const [referenceWebsites, setReferenceWebsites] = useState<string[]>(['']);
@@ -60,6 +69,17 @@ export const CustomRequestPage: React.FC = () => {
   const [confirmation, setConfirmation] = useState<CustomRequestResponse | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (requestedDining) {
+      setWebsiteType('UNIQO DINING — QR Code Digital Menu');
+    }
+  }, [requestedDining]);
+
+  const isDiningRequest = websiteType === 'UNIQO DINING — QR Code Digital Menu';
+  const ordersPaused = isDiningRequest
+    ? settings.studioControls.acceptingDiningOrders === false
+    : settings.studioControls.acceptingCustomOrders === false;
 
   const handleAddFiles = (incomingList: FileList | null) => {
     if (!incomingList) return;
@@ -240,19 +260,50 @@ export const CustomRequestPage: React.FC = () => {
     <div className="optical-refraction-field bg-white">
       <div className="mx-auto max-w-[920px] px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
         <div className="border-b border-[#111115]/[0.07] pb-8">
-          <p className="text-[13px] font-medium text-[#52525E]">Custom Link-in-Bio Commission</p>
+          <p className="text-[13px] font-medium text-[#52525E]">
+            {isDiningRequest ? 'UNIQO DINING · QR Menu Commission' : 'Custom Link-in-Bio Commission'}
+          </p>
           <h1
             className="mt-2 font-display font-semibold tracking-[-0.03em] text-[#111115] leading-[1.08]"
             style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
           >
-            Commission a custom Link-in-Bio website
+            {isDiningRequest
+              ? 'Request a UNIQO DINING QR code digital menu'
+              : 'Commission a custom Link-in-Bio website'}
           </h1>
           <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-[#454552]">
-            Share your identity, primary links, aesthetic references, and preferred reply channel. Every custom Link-in-Bio or digital profile page is crafted from scratch for you alone.
+            {isDiningRequest
+              ? 'Share your restaurant or café name, menu categories, language preferences, and visual references for a custom QR code digital menu.'
+              : 'Share your identity, primary links, aesthetic references, and preferred reply channel. Every custom Link-in-Bio or digital profile page is crafted from scratch for you alone.'}
           </p>
         </div>
 
-        {confirmation ? (
+        {!confirmation && ordersPaused ? (
+          <div className="optical-glass-surface mt-10 rounded-2xl p-8 sm:p-10">
+            <h2 className="font-display text-[22px] font-semibold text-[#111115]">
+              {isDiningRequest
+                ? 'UNIQO DINING commissions are temporarily paused'
+                : 'Custom Link-in-Bio commissions are temporarily paused'}
+            </h2>
+            <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-[#454552]">
+              The studio is currently focused on active client builds. You can still acquire an available One-of-One Limited Edition immediately or contact us directly to join the upcoming schedule.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/limited"
+                className="inline-flex min-h-[44px] items-center rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#27272F]"
+              >
+                Explore Limited Editions
+              </Link>
+              <Link
+                to="/contact"
+                className="optical-glass-button inline-flex min-h-[44px] items-center rounded-xl px-5 py-2.5 text-[13px] font-medium text-[#111115]"
+              >
+                Contact Studio
+              </Link>
+            </div>
+          </div>
+        ) : confirmation ? (
           <div
             role="status"
             className="optical-glass-surface mt-10 rounded-2xl p-8 sm:p-10"
@@ -301,7 +352,7 @@ export const CustomRequestPage: React.FC = () => {
 
             <section className="space-y-6">
               <h2 className="font-display text-[18px] font-semibold text-[#111115]">
-                01. Profile Identity &amp; Format
+                {isDiningRequest ? '01. Venue Identity & QR Menu Scope' : '01. Profile Identity & Format'}
               </h2>
 
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -324,14 +375,18 @@ export const CustomRequestPage: React.FC = () => {
 
                 <div>
                   <label htmlFor="custom-website-name" className="block text-[13px] font-medium text-[#111115]">
-                    Profile Name or Handle
+                    {isDiningRequest ? 'Restaurant or Café Name' : 'Profile Name or Handle'}
                   </label>
                   <input
                     id="custom-website-name"
                     type="text"
                     value={websiteName}
                     onChange={(e) => setWebsiteName(e.target.value)}
-                    placeholder="e.g. @handle, personal name, or business name"
+                    placeholder={
+                      isDiningRequest
+                        ? 'e.g. Maison Noir Café & Kitchen'
+                        : 'e.g. @handle, personal name, or business name'
+                    }
                     className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] text-[#111115] outline-none transition-colors focus:border-[#111115]"
                   />
                   {fieldErrors.websiteName && (
@@ -342,7 +397,7 @@ export const CustomRequestPage: React.FC = () => {
 
               <div>
                 <span className="block text-[13px] font-medium text-[#111115]">
-                  Link-in-Bio / Profile Category
+                  Service / Website Category
                 </span>
                 <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
                   {PROFILE_TYPES.map((typeOption) => {
@@ -388,14 +443,20 @@ export const CustomRequestPage: React.FC = () => {
 
               <div>
                 <label htmlFor="custom-idea" className="block text-[13px] font-medium text-[#111115]">
-                  Bio Concept, Links &amp; Sections
+                  {isDiningRequest
+                    ? 'QR Menu Sections, Languages & Visual Style'
+                    : 'Bio Concept, Links & Sections'}
                 </label>
                 <textarea
                   id="custom-idea"
                   rows={5}
                   value={ideaDescription}
                   onChange={(e) => setIdeaDescription(e.target.value)}
-                  placeholder="Describe your bio text, social/external links to feature, primary actions (booking, press kit, direct contact), and preferred aesthetic…"
+                  placeholder={
+                    isDiningRequest
+                      ? 'Describe your menu sections, languages (e.g. Arabic, French, English), number of dishes, and visual style for QR code table access…'
+                      : 'Describe your bio text, social/external links to feature, primary actions (booking, press kit, direct contact), and preferred aesthetic…'
+                  }
                   className="mt-1.5 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-4 py-3 text-[14px] leading-relaxed text-[#111115] outline-none transition-colors focus:border-[#111115]"
                 />
                 {fieldErrors.ideaDescription && (

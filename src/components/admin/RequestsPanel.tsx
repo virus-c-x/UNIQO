@@ -7,18 +7,51 @@ import {
   updateCustomerRequestAdmin,
 } from '../../lib/adminApi';
 import { isSafeExternalUrl } from '../../lib/assets';
+import { downloadCsvFile } from '../../lib/csvExport';
 import type { CustomerRequestRecord, RequestStatus, RequestType } from '../../types/studio';
 import { AdminNoticeBanner, ConfirmDialog } from './AdminShared';
 
 const STATUS_OPTIONS: RequestStatus[] = ['New', 'In Review', 'Approved', 'Completed', 'Archived'];
 
+type RequestsFilterType = 'all' | RequestType | 'dining';
+
+function isDiningRequest(r: CustomerRequestRecord): boolean {
+  return (r.websiteType ?? '').startsWith('UNIQO DINING');
+}
+
+function getSafeReplyAction(
+  contactMethod: string,
+  contactInfo: string
+): { label: string; href: string } | null {
+  const trimmed = contactInfo.trim();
+  if (!trimmed) return null;
+
+  if (contactMethod === 'Email') {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      return { label: 'Reply via Email', href: `mailto:${trimmed}` };
+    }
+    return null;
+  }
+
+  if (contactMethod === 'WhatsApp' || contactMethod === 'Phone') {
+    const digits = trimmed.replace(/\D/g, '');
+    if (digits.length >= 7) {
+      return { label: 'Open WhatsApp', href: `https://wa.me/${digits}` };
+    }
+  }
+
+  return null;
+}
+
 export const RequestsPanel: React.FC = () => {
   const [requests, setRequests] = useState<CustomerRequestRecord[]>([]);
   const [loading, setLoading] = useState(true);
-  const [typeFilter, setTypeFilter] = useState<'all' | RequestType>('all');
+  const [typeFilter, setTypeFilter] = useState<RequestsFilterType>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | RequestStatus>('all');
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [bulkStatusBusy, setBulkStatusBusy] = useState(false);
   const [notesDraft, setNotesDraft] = useState('');
   const [savingNotes, setSavingNotes] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<CustomerRequestRecord | null>(null);
@@ -51,13 +84,18 @@ export const RequestsPanel: React.FC = () => {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return requests.filter((r) => {
-      if (typeFilter !== 'all' && r.requestType !== typeFilter) return false;
+      if (typeFilter === 'dining') {
+        if (!isDiningRequest(r)) return false;
+      } else if (typeFilter !== 'all' && r.requestType !== typeFilter) {
+        return false;
+      }
       if (statusFilter !== 'all' && r.status !== statusFilter) return false;
       if (!q) return true;
       return (
         r.clientName.toLowerCase().includes(q) ||
         r.referenceId.toLowerCase().includes(q) ||
         (r.websiteName ?? '').toLowerCase().includes(q) ||
+        (r.websiteType ?? '').toLowerCase().includes(q) ||
         (r.designName ?? '').toLowerCase().includes(q) ||
         (r.subject ?? '').toLowerCase().includes(q)
       );
@@ -143,15 +181,98 @@ export const RequestsPanel: React.FC = () => {
     }
   };
 
+  const toggleSelectId = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleBulkStatus = async (status: RequestStatus) => {
+    if (selectedIds.length === 0) return;
+    setBulkStatusBusy(true);
+    try {
+      await Promise.all(selectedIds.map((id) => updateCustomerRequestAdmin(id, { status })));
+      setRequests((prev) =>
+        prev.map((item) => (selectedIds.includes(item.id) ? { ...item, status } : item))
+      );
+      setNotice({
+        type: 'success',
+        message: `Updated ${selectedIds.length} request(s) to ${status}.`,
+      });
+      setSelectedIds([]);
+    } catch (err: unknown) {
+      setNotice({
+        type: 'error',
+        message: err instanceof Error ? err.message : 'Unable to apply bulk status update.',
+      });
+    } finally {
+      setBulkStatusBusy(false);
+    }
+  };
+
+  const handleExportCsv = () => {
+    const rowsToExport =
+      selectedIds.length > 0 ? filtered.filter((r) => selectedIds.includes(r.id)) : filtered;
+    downloadCsvFile(
+      `uniqo-requests-${new Date().toISOString().slice(0, 10)}.csv`,
+      [
+        'Reference ID',
+        'Type',
+        'Division',
+        'Status',
+        'Client Name',
+        'Project / Venue',
+        'Contact Method',
+        'Contact Info',
+        'Country',
+        'Budget',
+        'Created At',
+      ],
+      rowsToExport.map((r) => [
+        r.referenceId,
+        r.requestType,
+        isDiningRequest(r) ? 'UNIQO DINING' : 'UNIQO Link-in-Bio',
+        r.status,
+        r.clientName,
+        r.websiteName || r.designName || r.subject || '',
+        r.contactMethod,
+        r.contactInfo,
+        r.country ?? '',
+        r.expectedBudget ?? '',
+        r.createdAt,
+      ])
+    );
+    setNotice({
+      type: 'success',
+      message: `Exported ${rowsToExport.length} request(s) to CSV.`,
+    });
+  };
+
+  const activeReplyAction = activeRequest
+    ? getSafeReplyAction(activeRequest.contactMethod, activeRequest.contactInfo)
+    : null;
+
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#111115]/[0.07] pb-6">
-        <h2 className="font-display text-[22px] font-semibold tracking-[-0.02em] text-[#111115]">
-          Custom Requests &amp; Orders
-        </h2>
-        <p className="mt-1 text-[14px] text-[#52525E]">
-          Private inbox for bespoke commissions, One-of-One purchase acquisitions, and direct client inquiries.
-        </p>
+      <div className="flex flex-col gap-4 border-b border-[#111115]/[0.07] pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-display text-[22px] font-semibold tracking-[-0.02em] text-[#111115]">
+            Custom Requests &amp; Orders
+          </h2>
+          <p className="mt-1 text-[14px] text-[#52525E]">
+            Private inbox for bespoke Link-in-Bio briefs, UNIQO DINING venue deployments, One-of-One purchases, and direct inquiries.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleExportCsv}
+          disabled={filtered.length === 0}
+          className="optical-glass-button inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] disabled:opacity-50"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          <span>Export CSV</span>
+        </button>
       </div>
 
       {notice && (
@@ -172,7 +293,7 @@ export const RequestsPanel: React.FC = () => {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search client name, ref ID, website…"
+            placeholder="Search client name, ref ID, venue, website…"
             className="w-full rounded-xl border border-[#111115]/[0.12] bg-white py-2.5 pl-10 pr-4 text-[13px] outline-none focus:border-[#111115]"
           />
         </div>
@@ -181,11 +302,12 @@ export const RequestsPanel: React.FC = () => {
           <select
             aria-label="Filter by request type"
             value={typeFilter}
-            onChange={(e) => setTypeFilter(e.target.value as 'all' | RequestType)}
+            onChange={(e) => setTypeFilter(e.target.value as RequestsFilterType)}
             className="min-h-[38px] rounded-xl border border-[#111115]/[0.12] bg-white px-3 py-1.5 text-[12px] font-medium"
           >
             <option value="all">All Types</option>
             <option value="custom">Custom Briefs</option>
+            <option value="dining">UNIQO DINING Venues</option>
             <option value="purchase">Limited Purchases</option>
             <option value="inquiry">Direct Inquiries</option>
           </select>
@@ -206,6 +328,49 @@ export const RequestsPanel: React.FC = () => {
         </div>
       </div>
 
+      {filtered.length > 0 && (
+        <div className="optical-glass-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 text-[12px]">
+          <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-[#111115]">
+            <input
+              type="checkbox"
+              checked={selectedIds.length > 0 && selectedIds.length === filtered.length}
+              onChange={(e) =>
+                setSelectedIds(e.target.checked ? filtered.map((r) => r.id) : [])
+              }
+              className="h-4 w-4 accent-[#111115]"
+            />
+            <span>
+              {selectedIds.length > 0
+                ? `${selectedIds.length} selected`
+                : `Select all (${filtered.length})`}
+            </span>
+          </label>
+
+          {selectedIds.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(['In Review', 'Approved', 'Completed', 'Archived'] as const).map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  disabled={bulkStatusBusy}
+                  onClick={() => void handleBulkStatus(st)}
+                  className="optical-glass-button min-h-[32px] rounded-lg px-2.5 py-1 text-[11px] font-medium text-[#111115] disabled:opacity-50"
+                >
+                  Mark {st}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setSelectedIds([])}
+                className="px-2 py-1 text-[11px] font-medium text-[#52525E] hover:text-[#111115]"
+              >
+                Clear
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       {loading ? (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="skeleton-shimmer h-64 rounded-2xl lg:col-span-5" />
@@ -221,32 +386,52 @@ export const RequestsPanel: React.FC = () => {
           <div className="space-y-2.5 lg:col-span-5">
             {filtered.map((req) => {
               const active = activeRequest?.id === req.id;
+              const isChecked = selectedIds.includes(req.id);
+              const dining = isDiningRequest(req);
               return (
-                <button
+                <div
                   key={req.id}
-                  type="button"
-                  onClick={() => selectRequest(req)}
-                  className={`w-full rounded-2xl p-4 text-left transition-colors ${
+                  className={`flex items-start gap-3 rounded-2xl p-4 transition-colors ${
                     active
                       ? 'border border-[#111115]/35 bg-[#F4F4F6]'
                       : 'optical-glass-surface hover:border-[#111115]/25'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="font-mono text-[#111115]">{req.referenceId}</span>
-                    <span className="font-medium text-[#52525E]">{req.status}</span>
-                  </div>
-                  <p className="mt-1 font-display text-[16px] font-semibold text-[#111115]">
-                    {req.clientName}
-                  </p>
-                  <p className="mt-0.5 truncate text-[13px] text-[#52525E]">
-                    {req.requestType === 'custom'
-                      ? `${req.websiteName || 'Custom Build'} · ${req.websiteType || ''}`
-                      : req.requestType === 'purchase'
-                        ? `One-of-One Purchase: ${req.designName || 'Edition'}`
-                        : req.subject || 'Direct Studio Inquiry'}
-                  </p>
-                </button>
+                  <input
+                    type="checkbox"
+                    checked={isChecked}
+                    onChange={() => toggleSelectId(req.id)}
+                    aria-label={`Select ${req.referenceId}`}
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#111115]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => selectRequest(req)}
+                    className="min-w-0 flex-1 text-left"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <span className="font-mono text-[#111115]">{req.referenceId}</span>
+                      <span className="font-medium text-[#52525E]">{req.status}</span>
+                    </div>
+                    <div className="mt-1 flex items-center gap-2">
+                      <p className="truncate font-display text-[16px] font-semibold text-[#111115]">
+                        {req.clientName}
+                      </p>
+                      {dining && (
+                        <span className="shrink-0 rounded-md border border-[#111115]/[0.12] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#111115]">
+                          DINING
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 truncate text-[13px] text-[#52525E]">
+                      {req.requestType === 'custom'
+                        ? `${req.websiteName || 'Custom Build'} · ${req.websiteType || ''}`
+                        : req.requestType === 'purchase'
+                          ? `One-of-One Purchase: ${req.designName || 'Edition'}`
+                          : req.subject || 'Direct Studio Inquiry'}
+                    </p>
+                  </button>
+                </div>
               );
             })}
           </div>
@@ -297,8 +482,19 @@ export const RequestsPanel: React.FC = () => {
               <dl className="grid grid-cols-1 gap-4 text-[13px] sm:grid-cols-2">
                 <div>
                   <dt className="text-[#71717D]">Contact ({activeRequest.contactMethod})</dt>
-                  <dd className="mt-0.5 font-medium text-[#111115] break-all">
-                    {activeRequest.contactInfo}
+                  <dd className="mt-0.5 flex flex-wrap items-center gap-2 font-medium text-[#111115] break-all">
+                    <span>{activeRequest.contactInfo}</span>
+                    {activeReplyAction && (
+                      <a
+                        href={activeReplyAction.href}
+                        target={activeReplyAction.href.startsWith('https://') ? '_blank' : undefined}
+                        rel={activeReplyAction.href.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                        className="optical-glass-button inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium text-[#111115]"
+                      >
+                        <span>{activeReplyAction.label}</span>
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    )}
                   </dd>
                 </div>
                 {activeRequest.country && (

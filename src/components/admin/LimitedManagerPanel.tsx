@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Check, Edit3, Lock, Plus, Search, Trash2, Unlock } from 'lucide-react';
+import { Check, Copy, Download, Edit3, Lock, Plus, Search, Trash2, Unlock } from 'lucide-react';
 import {
   deleteLimitedDesignAdmin,
   fetchAllDesignsAdmin,
@@ -9,6 +9,7 @@ import {
 } from '../../lib/adminApi';
 import { formatPrice } from '../../lib/api';
 import { resolveAssetUrl } from '../../lib/assets';
+import { downloadCsvFile } from '../../lib/csvExport';
 import type { DesignEdition } from '../../types/studio';
 import { AdminNoticeBanner, ConfirmDialog, InlineMediaUploadButton } from './AdminShared';
 
@@ -53,6 +54,8 @@ export const LimitedManagerPanel: React.FC = () => {
 
   const [deleteTarget, setDeleteTarget] = useState<DesignEdition | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [bulkBusy, setBulkBusy] = useState(false);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   const loadDesigns = useCallback(async () => {
@@ -116,6 +119,32 @@ export const LimitedManagerPanel: React.FC = () => {
     });
     setDeliverablesText(d.deliverables.join('\n'));
     setNotice(null);
+  };
+
+  const openDuplicate = (d: DesignEdition) => {
+    const nextNum = String(designs.length + 1).padStart(2, '0');
+    setEditing({
+      slug: `${d.slug}-copy`,
+      editionNumber: nextNum,
+      name: `${d.name} Copy`,
+      category: d.category,
+      price: d.price,
+      status: 'Available',
+      featured: false,
+      shortDescription: d.shortDescription,
+      fullDescription: d.fullDescription,
+      deliverables: d.deliverables,
+      architectureNotes: d.architectureNotes,
+      previewImage: d.previewImage,
+      demoVideoUrl: d.demoVideoUrl,
+      previewHtml: d.previewHtml,
+      sortOrder: designs.length + 1,
+    });
+    setDeliverablesText(d.deliverables.join('\n'));
+    setNotice({
+      type: 'success',
+      message: `Drafted copy of ${d.name}. Adjust slug/name and save to publish.`,
+    });
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -186,6 +215,56 @@ export const LimitedManagerPanel: React.FC = () => {
     }
   };
 
+  const toggleSelectId = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleBulkStatus = async (nextStatus: 'Available' | 'Sold') => {
+    if (selectedIds.length === 0) return;
+    setBulkBusy(true);
+    try {
+      await Promise.all(selectedIds.map((id) => toggleDesignStatusAdmin(id, nextStatus)));
+      setSelectedIds([]);
+      await loadDesigns();
+      setNotice({
+        type: 'success',
+        message: `Updated ${selectedIds.length} selected edition(s) to ${nextStatus}.`,
+      });
+    } catch (err: unknown) {
+      setNotice({
+        type: 'error',
+        message: err instanceof Error ? err.message : 'Unable to apply bulk status update.',
+      });
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
+  const handleExportCsv = () => {
+    const rowsToExport =
+      selectedIds.length > 0 ? filtered.filter((d) => selectedIds.includes(d.id)) : filtered;
+    downloadCsvFile(
+      `uniqo-limited-editions-${new Date().toISOString().slice(0, 10)}.csv`,
+      ['Edition No.', 'Name', 'Slug', 'Category', 'Price (USD)', 'Status', 'Featured', 'Sold At'],
+      rowsToExport.map((d) => [
+        d.editionNumber,
+        d.name,
+        d.slug,
+        d.category,
+        d.price,
+        d.status,
+        d.featured ? 'Yes' : 'No',
+        d.soldAt ?? '',
+      ])
+    );
+    setNotice({
+      type: 'success',
+      message: `Exported ${rowsToExport.length} edition(s) to CSV.`,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 border-b border-[#111115]/[0.07] pb-6 sm:flex-row sm:items-center sm:justify-between">
@@ -194,18 +273,30 @@ export const LimitedManagerPanel: React.FC = () => {
             Limited Editions Management
           </h2>
           <p className="mt-1 text-[14px] text-[#52525E]">
-            Add, edit, retire, or remove ready-made One-of-One Link-in-Bio &amp; digital profile editions.
+            Add, duplicate, edit, retire, or export ready-made One-of-One Link-in-Bio &amp; digital profile editions.
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#27272F]"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>Add Edition</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={filtered.length === 0}
+            className="optical-glass-button inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] disabled:opacity-50"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Export CSV</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#27272F]"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Add Edition</span>
+          </button>
+        </div>
       </div>
 
       {notice && (
@@ -461,6 +552,21 @@ export const LimitedManagerPanel: React.FC = () => {
             </div>
           </div>
 
+          <div>
+            <label className="block text-[12px] font-medium text-[#111115]">
+              Architecture &amp; Technical Notes (optional)
+            </label>
+            <textarea
+              rows={2}
+              value={editing.architectureNotes}
+              onChange={(e) =>
+                setEditing((prev) => (prev ? { ...prev, architectureNotes: e.target.value } : null))
+              }
+              placeholder="System stack, typography pairing, interactive details, performance notes…"
+              className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[13px] outline-none focus:border-[#111115]"
+            />
+          </div>
+
           <div className="flex justify-end gap-2.5 pt-2">
             <button
               type="button"
@@ -515,6 +621,58 @@ export const LimitedManagerPanel: React.FC = () => {
         </div>
       </div>
 
+      {filtered.length > 0 && (
+        <div className="optical-glass-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 text-[12px]">
+          <div className="flex items-center gap-3">
+            <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-[#111115]">
+              <input
+                type="checkbox"
+                checked={selectedIds.length > 0 && selectedIds.length === filtered.length}
+                onChange={(e) =>
+                  setSelectedIds(e.target.checked ? filtered.map((d) => d.id) : [])
+                }
+                className="h-4 w-4 accent-[#111115]"
+              />
+              <span>
+                {selectedIds.length > 0
+                  ? `${selectedIds.length} selected`
+                  : `Select all (${filtered.length})`}
+              </span>
+            </label>
+          </div>
+
+          {selectedIds.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={bulkBusy}
+                onClick={() => void handleBulkStatus('Sold')}
+                className="optical-glass-button inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1 font-medium text-[#111115] disabled:opacity-50"
+              >
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Mark Selected Sold</span>
+              </button>
+              <button
+                type="button"
+                disabled={bulkBusy}
+                onClick={() => void handleBulkStatus('Available')}
+                className="optical-glass-button inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1 font-medium text-[#111115] disabled:opacity-50"
+              >
+                <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Set Selected Available</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedIds([])}
+                className="px-2 py-1 font-medium text-[#52525E] hover:text-[#111115]"
+              >
+                Clear
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       {loading ? (
         <div className="space-y-3">
           <div className="skeleton-shimmer h-20 w-full rounded-2xl" />
@@ -526,79 +684,100 @@ export const LimitedManagerPanel: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-3">
-          {filtered.map((item) => (
-            <div
-              key={item.id}
-              className="optical-glass-surface flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div className="flex min-w-0 items-center gap-4">
-                <img
-                  src={resolveAssetUrl(item.previewImage)}
-                  alt={item.name}
-                  className="h-16 w-24 shrink-0 rounded-xl border border-[#111115]/[0.08] bg-[#F4F4F6] object-cover"
-                />
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#71717D]">
-                    <span className="font-mono">No. {item.editionNumber}</span>
-                    <span>·</span>
-                    <span>{item.category}</span>
-                    <span>·</span>
-                    <span className={item.status === 'Sold' ? 'text-[#71717D]' : 'font-medium text-[#111115]'}>
-                      {item.status}
-                    </span>
-                    {item.featured && (
+          {filtered.map((item) => {
+            const isSelected = selectedIds.includes(item.id);
+            return (
+              <div
+                key={item.id}
+                className={`optical-glass-surface flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between ${
+                  isSelected ? 'ring-1 ring-[#111115]/35' : ''
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <input
+                    type="checkbox"
+                    checked={isSelected}
+                    onChange={() => toggleSelectId(item.id)}
+                    aria-label={`Select ${item.name}`}
+                    className="h-4 w-4 shrink-0 accent-[#111115]"
+                  />
+                  <img
+                    src={resolveAssetUrl(item.previewImage)}
+                    alt={item.name}
+                    className="h-16 w-24 shrink-0 rounded-xl border border-[#111115]/[0.08] bg-[#F4F4F6] object-cover"
+                  />
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#71717D]">
+                      <span className="font-mono">No. {item.editionNumber}</span>
+                      <span>·</span>
+                      <span>{item.category}</span>
+                      <span>·</span>
+                      <span className={item.status === 'Sold' ? 'text-[#71717D]' : 'font-medium text-[#111115]'}>
+                        {item.status}
+                      </span>
+                      {item.featured && (
+                        <>
+                          <span>·</span>
+                          <span className="font-medium text-[#111115]">Featured</span>
+                        </>
+                      )}
+                    </div>
+                    <p className="truncate font-display text-[17px] font-semibold text-[#111115]">
+                      {item.name}
+                    </p>
+                    <p className="font-mono text-[13px] text-[#454552]">{formatPrice(item.price)}</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleStatus(item)}
+                    className="optical-glass-button inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#111115]"
+                  >
+                    {item.status === 'Available' ? (
                       <>
-                        <span>·</span>
-                        <span className="text-[#111115] font-medium">Featured</span>
+                        <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Mark Sold</span>
+                      </>
+                    ) : (
+                      <>
+                        <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Set Available</span>
                       </>
                     )}
-                  </div>
-                  <p className="truncate font-display text-[17px] font-semibold text-[#111115]">
-                    {item.name}
-                  </p>
-                  <p className="font-mono text-[13px] text-[#454552]">{formatPrice(item.price)}</p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => openDuplicate(item)}
+                    className="optical-glass-button inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#111115]"
+                  >
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Duplicate</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => openEdit(item)}
+                    className="optical-glass-button inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#111115]"
+                  >
+                    <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Edit</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setDeleteTarget(item)}
+                    aria-label={`Delete ${item.name}`}
+                    className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-xl border border-[#111115]/[0.1] text-[#52525E] hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
                 </div>
               </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleToggleStatus(item)}
-                  className="optical-glass-button inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#111115]"
-                >
-                  {item.status === 'Available' ? (
-                    <>
-                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Mark Sold</span>
-                    </>
-                  ) : (
-                    <>
-                      <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Set Available</span>
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => openEdit(item)}
-                  className="optical-glass-button inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-[#111115]"
-                >
-                  <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Edit</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setDeleteTarget(item)}
-                  aria-label={`Delete ${item.name}`}
-                  className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-xl border border-[#111115]/[0.1] text-[#52525E] hover:border-red-300 hover:bg-red-50 hover:text-red-700"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

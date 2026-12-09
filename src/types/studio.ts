@@ -21,11 +21,18 @@ export interface DesignEdition {
   featured: boolean;
 }
 
+export type ProjectCategory = 'PROFILE LINK' | 'UNIQO DINING';
+
+export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
+  'PROFILE LINK',
+  'UNIQO DINING',
+] as const;
+
 export interface SelectedWork {
   id: string;
   slug: string;
   title: string;
-  category: string;
+  category: ProjectCategory | string;
   shortDescription: string;
   websiteUrl: string;
   previewImageUrl: string;
@@ -65,10 +72,54 @@ export interface AboutPillar {
 export interface NavLabels {
   home: string;
   limited: string;
+  dining: string;
   selectedWorks: string;
   custom: string;
   about: string;
   contact: string;
+}
+
+export interface HeroSlideItem {
+  id: string;
+  badge: string;
+  kicker: string;
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  imageAlt: string;
+  targetPath: string;
+  ctaLabel: string;
+}
+
+export interface DiningSettings {
+  logoUrl: string;
+  kicker: string;
+  headline: string;
+  description: string;
+  bannerUrl: string;
+  bannerAlt: string;
+  showcaseImageUrl: string;
+  ctaLabel: string;
+  projectsKicker: string;
+  projectsHeading: string;
+  projectsDescription: string;
+}
+
+export interface StudioControls {
+  sliderAutoPlay: boolean;
+  sliderIntervalMs: number;
+  showDiningInNav: boolean;
+  showDiningOnHome: boolean;
+  showSpecialtiesOnHome: boolean;
+  showFeaturedLimitedOnHome: boolean;
+  acceptingCustomOrders: boolean;
+  acceptingDiningOrders: boolean;
+  studioNotice: string;
+  homePrimaryCtaLabel: string;
+  homeSecondaryCtaLabel: string;
+  specialtiesKicker: string;
+  specialtiesHeading: string;
+  specialtiesItems: string[];
 }
 
 export interface WebsiteSettings {
@@ -83,6 +134,9 @@ export interface WebsiteSettings {
   heroBannerUrl: string;
   heroCaptionKicker: string;
   heroCaptionText: string;
+  heroSlides: HeroSlideItem[];
+  dining: DiningSettings;
+  studioControls: StudioControls;
   featuredKicker: string;
   featuredHeading: string;
   aboutKicker: string;

@@ -12,16 +12,22 @@ export const Header: React.FC = memo(() => {
   const [menuMounted, setMenuMounted] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
 
+  const showDining = settings.studioControls.showDiningInNav !== false;
+  const isDiningRoute = pathname === '/dining' || pathname.startsWith('/dining/');
+
   const navLinks = useMemo(
     () => [
       { label: settings.navLabels.home || 'Home', to: '/' },
       { label: settings.navLabels.limited || 'Limited', to: '/limited' },
+      ...(showDining
+        ? [{ label: settings.navLabels.dining || 'UNIQO DINING', to: '/dining' }]
+        : []),
       { label: settings.navLabels.selectedWorks || 'Selected Works', to: '/selected-works' },
       { label: settings.navLabels.custom || 'Custom', to: '/custom' },
       { label: settings.navLabels.about || 'About', to: '/about' },
       { label: settings.navLabels.contact || 'Contact', to: '/contact' },
     ],
-    [settings.navLabels]
+    [settings.navLabels, showDining]
   );
 
   const openMenu = useCallback(() => {
@@ -127,13 +133,13 @@ export const Header: React.FC = memo(() => {
           >
             <Link
               to="/"
-              aria-label="UNIQO Home"
+              aria-label={isDiningRoute ? 'UNIQO DINING — Home' : 'UNIQO Home'}
               className="relative z-10 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111115]"
             >
-              <UniqoLogo animated={false} />
+              <UniqoLogo animated={false} variant={isDiningRoute ? 'dining' : 'default'} />
             </Link>
 
-            <nav aria-label="Main navigation" className="relative z-10 hidden md:flex items-center gap-4 lg:gap-7">
+            <nav aria-label="Main navigation" className="relative z-10 hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-6">
               {navLinks.map((item) => {
                 const active = isLinkActive(item.to);
                 return (
@@ -161,10 +167,10 @@ export const Header: React.FC = memo(() => {
 
             <div className="relative z-10 flex items-center gap-3 shrink-0">
               <Link
-                to="/custom"
+                to={isDiningRoute ? '/custom?service=dining' : '/custom'}
                 className="hidden md:inline-flex items-center justify-center rounded-xl bg-[#111115] px-3.5 lg:px-4 py-2 text-[13px] font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#27272F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111115]"
               >
-                Create Your Link Page
+                {isDiningRoute ? 'Request QR Menu' : 'Create Your Link Page'}
               </Link>
 
               <button
@@ -196,10 +202,10 @@ export const Header: React.FC = memo(() => {
             <Link
               to="/"
               onClick={closeMenu}
-              aria-label="UNIQO Home"
+              aria-label={isDiningRoute ? 'UNIQO DINING — Home' : 'UNIQO Home'}
               className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111115]"
             >
-              <UniqoLogo animated={false} />
+              <UniqoLogo animated={false} variant={isDiningRoute ? 'dining' : 'default'} />
             </Link>
 
             <button
