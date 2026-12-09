@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Briefcase,
   ExternalLink,
   Image as ImageIcon,
   Inbox,
   Layers,
   LayoutDashboard,
-  Link2,
   LogOut,
   Sliders,
-  Utensils,
 } from 'lucide-react';
 import { UniqoLogo } from '../components/UniqoLogo';
 import { LimitedManagerPanel } from '../components/admin/LimitedManagerPanel';
@@ -48,15 +47,9 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    groupLabel: 'Projects',
-    items: [
-      { id: 'works-profile', label: 'Profile Link', icon: Link2 },
-      { id: 'works-dining', label: 'UNIQO Dining', icon: Utensils },
-    ],
-  },
-  {
     groupLabel: 'Operations',
     items: [
+      { id: 'works', label: 'Selected Works', icon: Briefcase },
       { id: 'media', label: 'Media Library', icon: ImageIcon },
       { id: 'requests', label: 'Requests & Orders', icon: Inbox },
     ],
@@ -229,22 +222,7 @@ export const AdminDashboardPage: React.FC = () => {
             )}
             {section === 'settings' && <SettingsContentPanel />}
             {section === 'limited' && <LimitedManagerPanel />}
-            {section === 'works-profile' && (
-              <SelectedWorksPanel
-                activeCategory="PROFILE LINK"
-                onSwitchCategory={(cat) =>
-                  setSection(cat === 'UNIQO DINING' ? 'works-dining' : 'works-profile')
-                }
-              />
-            )}
-            {section === 'works-dining' && (
-              <SelectedWorksPanel
-                activeCategory="UNIQO DINING"
-                onSwitchCategory={(cat) =>
-                  setSection(cat === 'UNIQO DINING' ? 'works-dining' : 'works-profile')
-                }
-              />
-            )}
+            {section === 'works' && <SelectedWorksPanel />}
             {section === 'media' && <MediaLibraryPanel />}
             {section === 'requests' && <RequestsPanel />}
           </section>

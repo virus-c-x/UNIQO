@@ -18,7 +18,8 @@ import {
 import { formatPrice } from '../../lib/api';
 import { useSettings } from '../../lib/settingsContext';
 import {
-  normalizeProjectCategory,
+  isDiningCategory,
+  normalizeLimitedCategory,
   type CustomerRequestRecord,
   type DesignEdition,
   type MediaAsset,
@@ -32,8 +33,7 @@ export type StudioAdminSection =
   | 'overview'
   | 'settings'
   | 'limited'
-  | 'works-profile'
-  | 'works-dining'
+  | 'works'
   | 'media'
   | 'requests';
 
@@ -115,14 +115,16 @@ export const StudioOverviewPanel: React.FC<StudioOverviewPanelProps> = ({
     const availableValue = availableDesigns.reduce((acc, d) => acc + d.price, 0);
     const soldValue = soldDesigns.reduce((acc, d) => acc + d.price, 0);
 
-    const publishedWorks = works.filter((w) => w.published).length;
-    const draftWorks = works.length - publishedWorks;
-    const profileLinkWorks = works.filter(
-      (w) => normalizeProjectCategory(w.category) === 'PROFILE LINK'
+    const profileLinkEditions = designs.filter(
+      (d) => normalizeLimitedCategory(d.category) === 'Profile Link'
     ).length;
-    const diningWorks = works.filter(
-      (w) => normalizeProjectCategory(w.category) === 'UNIQO DINING'
+    const diningEditions = designs.filter(
+      (d) => normalizeLimitedCategory(d.category) === 'UNIQO Dining'
     ).length;
+
+    const nonDiningWorks = works.filter((w) => !isDiningCategory(w.category));
+    const publishedWorks = nonDiningWorks.filter((w) => w.published).length;
+    const draftWorks = nonDiningWorks.length - publishedWorks;
 
     const newRequests = requests.filter((r) => r.status === 'New').length;
     const activeRequests = requests.filter(
@@ -139,10 +141,10 @@ export const StudioOverviewPanel: React.FC<StudioOverviewPanelProps> = ({
       soldCount: soldDesigns.length,
       availableValue,
       soldValue,
+      profileLinkEditions,
+      diningEditions,
       publishedWorks,
       draftWorks,
-      profileLinkWorks,
-      diningWorks,
       totalRequests: requests.length,
       newRequests,
       activeRequests,
@@ -247,16 +249,23 @@ export const StudioOverviewPanel: React.FC<StudioOverviewPanelProps> = ({
 
       {/* Live Metrics Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="optical-glass-surface rounded-2xl p-5">
-          <p className="text-[12px] font-medium text-[#71717D]">Limited Editions</p>
-          <p className="mt-2 font-display text-[28px] font-semibold tabular-nums text-[#111115]">
-            {loadingMetrics ? '—' : `${stats.availableCount} / ${stats.availableCount + stats.soldCount}`}
-          </p>
-          <p className="mt-1 text-[12px] text-[#52525E] tabular-nums">
-            {loadingMetrics
-              ? 'Loading catalog…'
-              : `${formatPrice(stats.availableValue)} available · ${formatPrice(stats.soldValue)} retired`}
-          </p>
+        <div className="optical-glass-surface flex flex-col justify-between rounded-2xl p-5">
+          <div>
+            <p className="text-[12px] font-medium text-[#71717D]">Limited Editions</p>
+            <p className="mt-2 font-display text-[28px] font-semibold tabular-nums text-[#111115]">
+              {loadingMetrics ? '—' : `${stats.availableCount} / ${stats.availableCount + stats.soldCount}`}
+            </p>
+            <p className="mt-1 text-[12px] text-[#52525E] tabular-nums">
+              {loadingMetrics
+                ? 'Loading catalog…'
+                : `${stats.profileLinkEditions} Profile Link · ${stats.diningEditions} UNIQO Dining`}
+            </p>
+            {!loadingMetrics && (
+              <p className="mt-0.5 text-[11px] text-[#71717D] tabular-nums">
+                {formatPrice(stats.availableValue)} available · {formatPrice(stats.soldValue)} retired
+              </p>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => onNavigateSection('limited')}
@@ -267,16 +276,18 @@ export const StudioOverviewPanel: React.FC<StudioOverviewPanelProps> = ({
           </button>
         </div>
 
-        <div className="optical-glass-surface rounded-2xl p-5">
-          <p className="text-[12px] font-medium text-[#71717D]">Requests &amp; Orders</p>
-          <p className="mt-2 font-display text-[28px] font-semibold tabular-nums text-[#111115]">
-            {loadingMetrics ? '—' : stats.totalRequests}
-          </p>
-          <p className="mt-1 text-[12px] text-[#52525E] tabular-nums">
-            {loadingMetrics
-              ? 'Loading inbox…'
-              : `${stats.newRequests} new · ${stats.activeRequests} active · ${stats.diningRequests} Dining`}
-          </p>
+        <div className="optical-glass-surface flex flex-col justify-between rounded-2xl p-5">
+          <div>
+            <p className="text-[12px] font-medium text-[#71717D]">Requests &amp; Orders</p>
+            <p className="mt-2 font-display text-[28px] font-semibold tabular-nums text-[#111115]">
+              {loadingMetrics ? '—' : stats.totalRequests}
+            </p>
+            <p className="mt-1 text-[12px] text-[#52525E] tabular-nums">
+              {loadingMetrics
+                ? 'Loading inbox…'
+                : `${stats.newRequests} new · ${stats.activeRequests} active · ${stats.diningRequests} Dining`}
+            </p>
+          </div>
           <button
             type="button"
             onClick={() => onNavigateSection('requests')}
@@ -289,44 +300,36 @@ export const StudioOverviewPanel: React.FC<StudioOverviewPanelProps> = ({
 
         <div className="optical-glass-surface flex flex-col justify-between rounded-2xl p-5">
           <div>
-            <p className="text-[12px] font-medium text-[#71717D]">Projects Portfolio</p>
+            <p className="text-[12px] font-medium text-[#71717D]">Selected Works</p>
             <p className="mt-2 font-display text-[28px] font-semibold tabular-nums text-[#111115]">
               {loadingMetrics ? '—' : stats.publishedWorks}
             </p>
             <p className="mt-1 text-[12px] text-[#52525E] tabular-nums">
               {loadingMetrics
                 ? 'Loading portfolio…'
-                : `${stats.profileLinkWorks} Profile Link · ${stats.diningWorks} UNIQO Dining`}
+                : `${stats.publishedWorks} published · ${stats.draftWorks} draft`}
             </p>
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigateSection('works-profile')}
-              className="inline-flex items-center gap-1 text-[12px] font-medium text-[#111115] hover:underline"
-            >
-              <span>Profile Link</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateSection('works-dining')}
-              className="inline-flex items-center gap-1 text-[12px] font-medium text-[#111115] hover:underline"
-            >
-              <span>UNIQO Dining</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => onNavigateSection('works')}
+            className="mt-3 inline-flex items-center gap-1 text-[12px] font-medium text-[#111115] hover:underline"
+          >
+            <span>Manage Selected Works</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
         </div>
 
-        <div className="optical-glass-surface rounded-2xl p-5">
-          <p className="text-[12px] font-medium text-[#71717D]">Media Library</p>
-          <p className="mt-2 font-display text-[28px] font-semibold tabular-nums text-[#111115]">
-            {loadingMetrics ? '—' : stats.mediaCount}
-          </p>
-          <p className="mt-1 text-[12px] text-[#52525E] tabular-nums">
-            {loadingMetrics ? 'Loading storage…' : `${formatBytes(stats.totalMediaBytes)} total stored`}
-          </p>
+        <div className="optical-glass-surface flex flex-col justify-between rounded-2xl p-5">
+          <div>
+            <p className="text-[12px] font-medium text-[#71717D]">Media Library</p>
+            <p className="mt-2 font-display text-[28px] font-semibold tabular-nums text-[#111115]">
+              {loadingMetrics ? '—' : stats.mediaCount}
+            </p>
+            <p className="mt-1 text-[12px] text-[#52525E] tabular-nums">
+              {loadingMetrics ? 'Loading storage…' : `${formatBytes(stats.totalMediaBytes)} total stored`}
+            </p>
+          </div>
           <button
             type="button"
             onClick={() => onNavigateSection('media')}

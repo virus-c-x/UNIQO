@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Film, Image as ImageIcon } from 'lucide-react';
 import { getWebpVariant, isSafeExternalUrl, resolveAssetUrl } from '../lib/assets';
-import { getProjectCategoryLabel, type SelectedWork } from '../types/studio';
+import type { SelectedWork } from '../types/studio';
 
 export const SelectedWorkCard: React.FC<{ work: SelectedWork; index: number }> = ({ work, index }) => {
   const [showVideo, setShowVideo] = useState(false);
@@ -41,7 +41,7 @@ export const SelectedWorkCard: React.FC<{ work: SelectedWork; index: number }> =
               </picture>
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#FAFAFB] to-[#E4E4E7] p-8 text-center">
-                <span className="font-mono text-xs text-[#52525E]">{getProjectCategoryLabel(work.category)}</span>
+                <span className="font-mono text-xs text-[#52525E]">{work.category}</span>
                 <p className="mt-2 font-display text-2xl font-semibold text-[#111115]">
                   {work.title}
                 </p>
@@ -57,7 +57,7 @@ export const SelectedWorkCard: React.FC<{ work: SelectedWork; index: number }> =
                 {displayIndex}
               </span>
               <span aria-hidden="true">·</span>
-              <span>{getProjectCategoryLabel(work.category)}</span>
+              <span>{work.category}</span>
             </div>
 
             <h2 className="mt-2.5 font-display text-[26px] font-semibold tracking-[-0.025em] text-[#111115] leading-tight sm:text-[30px]">

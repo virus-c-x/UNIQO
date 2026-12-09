@@ -3,7 +3,7 @@ import { DesignCard } from '../components/DesignCard';
 import { SkeletonCard } from '../components/SkeletonCard';
 import { fetchDesigns, getCachedDesigns } from '../lib/api';
 import { Link } from '../lib/router';
-import type { DesignEdition } from '../types/studio';
+import { isDiningCategory, type DesignEdition } from '../types/studio';
 
 type StatusFilter = 'All' | 'Available' | 'Sold';
 
@@ -35,16 +35,21 @@ export const LimitedPage: React.FC = () => {
     loadCatalog(false);
   }, [loadCatalog]);
 
+  const profileDesigns = useMemo(
+    () => designs.filter((item) => !isDiningCategory(item.category)),
+    [designs]
+  );
+
   const filteredDesigns = useMemo(() => {
-    if (filter === 'All') return designs;
-    return designs.filter((item) => item.status === filter);
-  }, [designs, filter]);
+    if (filter === 'All') return profileDesigns;
+    return profileDesigns.filter((item) => item.status === filter);
+  }, [profileDesigns, filter]);
 
   const counts = useMemo(() => {
-    const available = designs.filter((d) => d.status === 'Available').length;
-    const sold = designs.filter((d) => d.status === 'Sold').length;
-    return { all: designs.length, available, sold };
-  }, [designs]);
+    const available = profileDesigns.filter((d) => d.status === 'Available').length;
+    const sold = profileDesigns.filter((d) => d.status === 'Sold').length;
+    return { all: profileDesigns.length, available, sold };
+  }, [profileDesigns]);
 
   return (
     <div className="optical-refraction-field bg-white min-h-[70vh]">

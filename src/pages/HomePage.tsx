@@ -8,14 +8,17 @@ import { fetchDesigns, getCachedDesigns } from '../lib/api';
 import { resolveAssetUrl } from '../lib/assets';
 import { Link } from '../lib/router';
 import { useSettings } from '../lib/settingsContext';
-import type { DesignEdition } from '../types/studio';
+import { isDiningCategory, type DesignEdition } from '../types/studio';
 
 export const HomePage: React.FC = () => {
   const { settings } = useSettings();
   const initialCached = getCachedDesigns();
-  const [designs, setDesigns] = useState<DesignEdition[]>(() =>
-    initialCached ? initialCached.filter((d) => d.featured).slice(0, 3) : []
-  );
+  const [designs, setDesigns] = useState<DesignEdition[]>(() => {
+    if (!initialCached) return [];
+    const profileOnly = initialCached.filter((d) => !isDiningCategory(d.category));
+    const featuredList = profileOnly.filter((d) => d.featured);
+    return (featuredList.length > 0 ? featuredList : profileOnly).slice(0, 3);
+  });
   const [loading, setLoading] = useState(!initialCached);
   const [error, setError] = useState<string | null>(null);
   const [diningImgError, setDiningImgError] = useState(false);
@@ -32,8 +35,9 @@ export const HomePage: React.FC = () => {
     fetchDesigns()
       .then((list) => {
         if (!active) return;
-        const featuredList = list.filter((d) => d.featured);
-        setDesigns((featuredList.length > 0 ? featuredList : list).slice(0, 3));
+        const profileOnly = list.filter((d) => !isDiningCategory(d.category));
+        const featuredList = profileOnly.filter((d) => d.featured);
+        setDesigns((featuredList.length > 0 ? featuredList : profileOnly).slice(0, 3));
         setError(null);
       })
       .catch((err: unknown) => {

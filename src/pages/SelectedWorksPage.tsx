@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SelectedWorkCard } from '../components/SelectedWorkCard';
 import { SkeletonCard } from '../components/SkeletonCard';
 import { fetchSelectedWorks } from '../lib/api';
 import { Link } from '../lib/router';
-import type { SelectedWork } from '../types/studio';
+import { isDiningCategory, type SelectedWork } from '../types/studio';
 
 export const SelectedWorksPage: React.FC = () => {
   const [works, setWorks] = useState<SelectedWork[]>([]);
@@ -32,6 +32,11 @@ export const SelectedWorksPage: React.FC = () => {
     };
   }, []);
 
+  const visibleWorks = useMemo(
+    () => works.filter((w) => !isDiningCategory(w.category)),
+    [works]
+  );
+
   return (
     <div className="optical-refraction-field bg-white min-h-[70vh]">
       <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
@@ -44,7 +49,7 @@ export const SelectedWorksPage: React.FC = () => {
             Selected Works
           </h1>
           <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-[#454552]">
-            Link-in-Bio pages, digital profiles, and UNIQO DINING QR code menu websites created by UNIQO for clients and approved for public display.
+            Link-in-Bio pages and digital profile websites created by UNIQO for clients and approved for public display.
           </p>
         </div>
 
@@ -64,14 +69,14 @@ export const SelectedWorksPage: React.FC = () => {
           </div>
         )}
 
-        {!loading && !error && works.length === 0 && (
+        {!loading && !error && visibleWorks.length === 0 && (
           <div className="optical-glass-surface mt-10 rounded-3xl p-10 sm:p-14 text-center">
             <p className="text-[13px] font-medium text-[#52525E]">Curated Portfolio</p>
             <h2 className="mt-2 font-display text-[22px] font-semibold text-[#111115]">
               No client works published yet
             </h2>
             <p className="mx-auto mt-2.5 max-w-[50ch] text-[14px] leading-relaxed text-[#52525E]">
-              Client Link-in-Bio pages and UNIQO DINING QR menu showcases approved for public presentation will appear here once published by the studio.
+              Client Link-in-Bio and digital profile showcases approved for public presentation will appear here once published by the studio.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
@@ -91,9 +96,9 @@ export const SelectedWorksPage: React.FC = () => {
           </div>
         )}
 
-        {!loading && !error && works.length > 0 && (
+        {!loading && !error && visibleWorks.length > 0 && (
           <div className="mt-10 space-y-8">
-            {works.map((work, idx) => (
+            {visibleWorks.map((work, idx) => (
               <SelectedWorkCard key={work.id} work={work} index={idx} />
             ))}
           </div>

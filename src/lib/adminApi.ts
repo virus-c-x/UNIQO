@@ -1,10 +1,9 @@
 import {
-  normalizeProjectCategory,
+  normalizeLimitedCategory,
   type CustomerRequestRecord,
   type DesignEdition,
   type MediaAsset,
   type MediaAssetKind,
-  type ProjectCategory,
   type RequestAttachment,
   type RequestStatus,
   type SelectedWork,
@@ -208,7 +207,7 @@ export async function upsertLimitedDesign(input: UpsertDesignInput): Promise<Des
     slug: input.slug.trim(),
     edition_number: input.editionNumber.trim() || '01',
     name: input.name.trim(),
-    category: input.category.trim(),
+    category: normalizeLimitedCategory(input.category),
     price: Math.max(0, Math.round(input.price)),
     currency: 'USD',
     status: input.status,
@@ -288,7 +287,7 @@ export interface UpsertSelectedWorkInput {
   id?: string;
   slug: string;
   title: string;
-  category: ProjectCategory;
+  category: string;
   shortDescription: string;
   websiteUrl: string;
   previewImageUrl: string;
@@ -299,12 +298,11 @@ export interface UpsertSelectedWorkInput {
 
 export async function upsertSelectedWork(input: UpsertSelectedWorkInput): Promise<SelectedWork> {
   const supabase = requireClient();
-  const normalizedCategory: ProjectCategory = normalizeProjectCategory(input.category);
 
   const payload = {
     slug: input.slug.trim(),
     title: input.title.trim(),
-    category: normalizedCategory,
+    category: input.category.trim() || 'Client Work',
     short_description: input.shortDescription.trim(),
     website_url: input.websiteUrl.trim(),
     preview_image_url: input.previewImageUrl.trim(),

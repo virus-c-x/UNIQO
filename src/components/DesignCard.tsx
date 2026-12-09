@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { formatPrice } from '../lib/api';
 import { getWebpVariant, resolveAssetUrl } from '../lib/assets';
 import { Link } from '../lib/router';
-import type { DesignEdition } from '../types/studio';
+import { normalizeLimitedCategory, type DesignEdition } from '../types/studio';
 
 interface DesignCardProps {
   design: DesignEdition;
@@ -55,7 +55,7 @@ export const DesignCard: React.FC<DesignCardProps> = memo(({ design }) => {
               No. {design.editionNumber}
             </span>
             <span aria-hidden="true">·</span>
-            <span>{design.category}</span>
+            <span>{normalizeLimitedCategory(design.category)}</span>
           </div>
 
           <span

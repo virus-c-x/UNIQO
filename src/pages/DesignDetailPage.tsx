@@ -3,11 +3,13 @@ import { ArrowLeft, CheckCircle2, Lock } from 'lucide-react';
 import { InteractivePreviewFrame } from '../components/InteractivePreviewFrame';
 import { ApiError, fetchDesignBySlug, formatPrice, submitPurchaseRequest } from '../lib/api';
 import { Link } from '../lib/router';
-import type {
-  ContactMethod,
-  DesignEdition,
-  PaymentMethod,
-  PurchaseRequestResponse,
+import {
+  isDiningCategory,
+  normalizeLimitedCategory,
+  type ContactMethod,
+  type DesignEdition,
+  type PaymentMethod,
+  type PurchaseRequestResponse,
 } from '../types/studio';
 
 interface DesignDetailPageProps {
@@ -177,16 +179,18 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
   }
 
   const isSold = design.status === 'Sold';
+  const isDining = isDiningCategory(design.category);
+  const categoryLabel = normalizeLimitedCategory(design.category);
 
   return (
     <div className="optical-refraction-field bg-white">
       <div className="mx-auto max-w-[1200px] px-5 pt-8 pb-20 sm:px-8 sm:pt-12 sm:pb-24">
         <Link
-          to="/limited"
+          to={isDining ? '/dining' : '/limited'}
           className="optical-glass-button inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-[13px] font-medium text-[#27272F] hover:text-black"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to Limited</span>
+          <span>{isDining ? 'Back to UNIQO Dining' : 'Back to Limited'}</span>
         </Link>
 
         <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
@@ -197,7 +201,7 @@ export const DesignDetailPage: React.FC<DesignDetailPageProps> = ({ slug }) => {
           <aside className="optical-glass-surface rounded-2xl p-6 sm:p-7 lg:col-span-4">
             <div className="flex items-center justify-between gap-3 text-[13px]">
               <span className="font-mono tabular-nums text-[#71717D]">
-                Edition No. {design.editionNumber} · {design.category}
+                Edition No. {design.editionNumber} · {categoryLabel}
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 font-medium ${

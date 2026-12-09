@@ -9,7 +9,12 @@ import {
 } from '../../lib/adminApi';
 import { formatPrice } from '../../lib/api';
 import { resolveAssetUrl } from '../../lib/assets';
-import type { DesignEdition } from '../../types/studio';
+import {
+  LIMITED_PROJECT_CATEGORIES,
+  normalizeLimitedCategory,
+  type DesignEdition,
+  type LimitedProjectCategory,
+} from '../../types/studio';
 import { AdminNoticeBanner, ConfirmDialog, InlineMediaUploadButton } from './AdminShared';
 
 function slugify(value: string): string {
@@ -24,7 +29,7 @@ const EMPTY_FORM: UpsertDesignInput = {
   slug: '',
   editionNumber: '01',
   name: '',
-  category: '',
+  category: 'Profile Link',
   price: 1200,
   status: 'Available',
   featured: false,
@@ -46,6 +51,7 @@ export const LimitedManagerPanel: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'All' | 'Available' | 'Sold'>('All');
+  const [categoryFilter, setCategoryFilter] = useState<'All' | LimitedProjectCategory>('All');
 
   const [editing, setEditing] = useState<UpsertDesignInput | null>(null);
   const [deliverablesText, setDeliverablesText] = useState('');
@@ -80,18 +86,26 @@ export const LimitedManagerPanel: React.FC = () => {
     const q = search.trim().toLowerCase();
     return designs.filter((item) => {
       if (statusFilter !== 'All' && item.status !== statusFilter) return false;
+      if (categoryFilter !== 'All' && normalizeLimitedCategory(item.category) !== categoryFilter) {
+        return false;
+      }
       if (!q) return true;
       return (
         item.name.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q) ||
+        normalizeLimitedCategory(item.category).toLowerCase().includes(q) ||
         item.slug.toLowerCase().includes(q)
       );
     });
-  }, [designs, search, statusFilter]);
+  }, [designs, search, statusFilter, categoryFilter]);
 
   const openCreate = () => {
     const nextNum = String(designs.length + 1).padStart(2, '0');
-    const initial = { ...EMPTY_FORM, editionNumber: nextNum, sortOrder: designs.length + 1 };
+    const initial: UpsertDesignInput = {
+      ...EMPTY_FORM,
+      editionNumber: nextNum,
+      category: categoryFilter === 'UNIQO Dining' ? 'UNIQO Dining' : 'Profile Link',
+      sortOrder: designs.length + 1,
+    };
     setEditing(initial);
     setDeliverablesText(initial.deliverables.join('\n'));
     setNotice(null);
@@ -103,7 +117,7 @@ export const LimitedManagerPanel: React.FC = () => {
       slug: d.slug,
       editionNumber: d.editionNumber,
       name: d.name,
-      category: d.category,
+      category: normalizeLimitedCategory(d.category),
       price: d.price,
       status: d.status,
       featured: d.featured,
@@ -126,7 +140,7 @@ export const LimitedManagerPanel: React.FC = () => {
       slug: `${d.slug}-copy`,
       editionNumber: nextNum,
       name: `${d.name} Copy`,
-      category: d.category,
+      category: normalizeLimitedCategory(d.category),
       price: d.price,
       status: 'Available',
       featured: false,
@@ -249,7 +263,7 @@ export const LimitedManagerPanel: React.FC = () => {
             Limited Editions Management
           </h2>
           <p className="mt-1 text-[14px] text-[#52525E]">
-            Add, duplicate, edit, or retire ready-made One-of-One Link-in-Bio &amp; digital profile editions.
+            Central management for all One-of-One projects. Choose <span className="font-medium text-[#111115]">Profile Link</span> for the Limited Edition page or <span className="font-medium text-[#111115]">UNIQO Dining</span> for the UNIQO Dining page.
           </p>
         </div>
 
@@ -323,17 +337,31 @@ export const LimitedManagerPanel: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[12px] font-medium text-[#111115]">Category *</label>
-              <input
-                type="text"
+              <label htmlFor="limited-category-select" className="block text-[12px] font-medium text-[#111115]">
+                Category *
+              </label>
+              <select
+                id="limited-category-select"
                 required
-                value={editing.category}
+                value={normalizeLimitedCategory(editing.category)}
                 onChange={(e) =>
-                  setEditing((prev) => (prev ? { ...prev, category: e.target.value } : null))
+                  setEditing((prev) =>
+                    prev ? { ...prev, category: e.target.value as LimitedProjectCategory } : null
+                  )
                 }
-                placeholder="e.g. Personal Link-in-Bio"
-                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] outline-none focus:border-[#111115]"
-              />
+                className="mt-1 w-full rounded-xl border border-[#111115]/[0.12] bg-white px-3.5 py-2 text-[14px] font-medium outline-none focus:border-[#111115]"
+              >
+                {LIMITED_PROJECT_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1 text-[11px] text-[#71717D]">
+                {normalizeLimitedCategory(editing.category) === 'UNIQO Dining'
+                  ? 'Appears exclusively on /dining.'
+                  : 'Appears on the UNIQO Limited Edition page (/limited).'}
+              </p>
             </div>
 
             <div>
@@ -430,6 +458,13 @@ export const LimitedManagerPanel: React.FC = () => {
                   onError={(msg) => setNotice({ type: 'error', message: msg })}
                 />
               </div>
+              {editing.previewImage && (
+                <img
+                  src={resolveAssetUrl(editing.previewImage)}
+                  alt="Edition preview"
+                  className="mt-2 h-14 w-24 rounded-lg border border-[#111115]/[0.08] bg-[#F4F4F6] object-cover"
+                />
+              )}
             </div>
 
             <div>
@@ -551,8 +586,8 @@ export const LimitedManagerPanel: React.FC = () => {
         </form>
       )}
 
-      {/* Search & Status Filters */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* Search, Category & Status Filters */}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative max-w-sm flex-1">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717D]"
@@ -562,26 +597,53 @@ export const LimitedManagerPanel: React.FC = () => {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search editions by name or category…"
+            placeholder="Search editions by name or slug…"
             className="w-full rounded-xl border border-[#111115]/[0.12] bg-white py-2.5 pl-10 pr-4 text-[13px] outline-none focus:border-[#111115]"
           />
         </div>
 
-        <div className="optical-glass-surface inline-flex w-fit items-center gap-1 rounded-xl p-1">
-          {(['All', 'Available', 'Sold'] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setStatusFilter(tab)}
-              className={`min-h-[34px] rounded-lg px-3 py-1 text-[12px] font-medium ${
-                statusFilter === tab
-                  ? 'bg-[#111115] text-white'
-                  : 'text-[#52525E] hover:text-[#111115]'
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="Filter by destination page"
+            className="optical-glass-surface inline-flex w-fit items-center gap-1 rounded-xl p-1"
+          >
+            {(['All', ...LIMITED_PROJECT_CATEGORIES] as const).map((catTab) => (
+              <button
+                key={catTab}
+                type="button"
+                onClick={() => setCategoryFilter(catTab)}
+                className={`min-h-[34px] rounded-lg px-3 py-1 text-[12px] font-medium whitespace-nowrap ${
+                  categoryFilter === catTab
+                    ? 'bg-[#111115] text-white'
+                    : 'text-[#52525E] hover:text-[#111115]'
+                }`}
+              >
+                {catTab}
+              </button>
+            ))}
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter by availability"
+            className="optical-glass-surface inline-flex w-fit items-center gap-1 rounded-xl p-1"
+          >
+            {(['All', 'Available', 'Sold'] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setStatusFilter(tab)}
+                className={`min-h-[34px] rounded-lg px-3 py-1 text-[12px] font-medium whitespace-nowrap ${
+                  statusFilter === tab
+                    ? 'bg-[#111115] text-white'
+                    : 'text-[#52525E] hover:text-[#111115]'
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -674,7 +736,9 @@ export const LimitedManagerPanel: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#71717D]">
                       <span className="font-mono">No. {item.editionNumber}</span>
                       <span>·</span>
-                      <span>{item.category}</span>
+                      <span className="font-medium text-[#111115]">
+                        {normalizeLimitedCategory(item.category)}
+                      </span>
                       <span>·</span>
                       <span className={item.status === 'Sold' ? 'text-[#71717D]' : 'font-medium text-[#111115]'}>
                         {item.status}

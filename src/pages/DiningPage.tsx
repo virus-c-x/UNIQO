@@ -1,21 +1,22 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, QrCode, Utensils } from 'lucide-react';
-import { SelectedWorkCard } from '../components/SelectedWorkCard';
+import { DesignCard } from '../components/DesignCard';
 import { SkeletonCard } from '../components/SkeletonCard';
-import { fetchSelectedWorks } from '../lib/api';
+import { fetchDesigns, getCachedDesigns } from '../lib/api';
 import { getWebpVariant, resolveAssetUrl } from '../lib/assets';
 import { Link } from '../lib/router';
 import { useSettings } from '../lib/settingsContext';
-import { normalizeProjectCategory, type SelectedWork } from '../types/studio';
+import { isDiningCategory, type DesignEdition } from '../types/studio';
 
 export const DiningPage: React.FC = () => {
   const { settings } = useSettings();
   const dining = settings.dining;
   const acceptingOrders = settings.studioControls.acceptingDiningOrders;
+  const initialCached = getCachedDesigns();
 
   const [bannerError, setBannerError] = useState(false);
-  const [works, setWorks] = useState<SelectedWork[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [designs, setDesigns] = useState<DesignEdition[]>(() => initialCached ?? []);
+  const [loading, setLoading] = useState(!initialCached);
   const [error, setError] = useState<string | null>(null);
 
   const bannerSrc = resolveAssetUrl(dining.bannerUrl);
@@ -27,10 +28,10 @@ export const DiningPage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetchSelectedWorks()
+    fetchDesigns()
       .then((list) => {
         if (!active) return;
-        setWorks(list);
+        setDesigns(list);
         setError(null);
       })
       .catch((err: unknown) => {
@@ -47,8 +48,8 @@ export const DiningPage: React.FC = () => {
   }, []);
 
   const diningProjects = useMemo(
-    () => works.filter((w) => normalizeProjectCategory(w.category) === 'UNIQO DINING'),
-    [works]
+    () => designs.filter((item) => isDiningCategory(item.category)),
+    [designs]
   );
 
   return (
@@ -149,7 +150,8 @@ export const DiningPage: React.FC = () => {
           </div>
 
           {loading && (
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <SkeletonCard />
               <SkeletonCard />
               <SkeletonCard />
             </div>
@@ -171,15 +173,15 @@ export const DiningPage: React.FC = () => {
                 No UNIQO DINING projects published yet
               </h3>
               <p className="mx-auto mt-2.5 max-w-[50ch] text-[14px] leading-relaxed text-[#52525E]">
-                Restaurant and café QR code menu projects published under the UNIQO DINING category will appear here.
+                Restaurant and café QR code menu projects added under UNIQO Dining in Limited Editions will appear here automatically.
               </p>
             </div>
           )}
 
           {!loading && !error && diningProjects.length > 0 && (
-            <div className="mt-10 space-y-8">
-              {diningProjects.map((work, idx) => (
-                <SelectedWorkCard key={work.id} work={work} index={idx} />
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {diningProjects.map((design) => (
+                <DesignCard key={design.id} design={design} />
               ))}
             </div>
           )}

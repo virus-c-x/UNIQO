@@ -1,5 +1,20 @@
 export type DesignStatus = 'Available' | 'Sold';
 
+export type LimitedProjectCategory = 'Profile Link' | 'UNIQO Dining';
+
+export const LIMITED_PROJECT_CATEGORIES: readonly LimitedProjectCategory[] = [
+  'Profile Link',
+  'UNIQO Dining',
+] as const;
+
+export function isDiningCategory(raw: string): boolean {
+  return raw.trim().toUpperCase().replace(/\s+/g, ' ') === 'UNIQO DINING';
+}
+
+export function normalizeLimitedCategory(raw: string): LimitedProjectCategory {
+  return isDiningCategory(raw) ? 'UNIQO Dining' : 'Profile Link';
+}
+
 export interface DesignEdition {
   id: string;
   slug: string;
@@ -21,37 +36,11 @@ export interface DesignEdition {
   featured: boolean;
 }
 
-export type ProjectCategory = 'PROFILE LINK' | 'UNIQO DINING';
-
-export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
-  'PROFILE LINK',
-  'UNIQO DINING',
-] as const;
-
-export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
-  'PROFILE LINK': 'Profile Link',
-  'UNIQO DINING': 'UNIQO Dining',
-};
-
-export function isAllowedProjectCategory(raw: string): boolean {
-  const normalized = raw.trim().toUpperCase().replace(/\s+/g, ' ');
-  return normalized === 'PROFILE LINK' || normalized === 'UNIQO DINING';
-}
-
-export function normalizeProjectCategory(raw: string): ProjectCategory {
-  const normalized = raw.trim().toUpperCase().replace(/\s+/g, ' ');
-  return normalized === 'UNIQO DINING' ? 'UNIQO DINING' : 'PROFILE LINK';
-}
-
-export function getProjectCategoryLabel(raw: string): string {
-  return PROJECT_CATEGORY_LABELS[normalizeProjectCategory(raw)];
-}
-
 export interface SelectedWork {
   id: string;
   slug: string;
   title: string;
-  category: ProjectCategory | string;
+  category: string;
   shortDescription: string;
   websiteUrl: string;
   previewImageUrl: string;
