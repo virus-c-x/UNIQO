@@ -16,15 +16,15 @@ import {
   type AdminSessionInfo,
 } from '../../lib/adminApi';
 import { formatPrice } from '../../lib/api';
-import { downloadJsonFile } from '../../lib/csvExport';
 import { useSettings } from '../../lib/settingsContext';
-import type {
-  CustomerRequestRecord,
-  DesignEdition,
-  MediaAsset,
-  RequestStatus,
-  SelectedWork,
-  StudioControls,
+import {
+  normalizeProjectCategory,
+  type CustomerRequestRecord,
+  type DesignEdition,
+  type MediaAsset,
+  type RequestStatus,
+  type SelectedWork,
+  type StudioControls,
 } from '../../types/studio';
 import { AdminNoticeBanner } from './AdminShared';
 
@@ -32,7 +32,8 @@ export type StudioAdminSection =
   | 'overview'
   | 'settings'
   | 'limited'
-  | 'works'
+  | 'works-profile'
+  | 'works-dining'
   | 'media'
   | 'requests';
 
@@ -47,6 +48,19 @@ function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function downloadJsonFile(filename: string, data: unknown): void {
+  const jsonContent = JSON.stringify(data, null, 2);
+  const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  URL.revokeObjectURL(url);
 }
 
 export const StudioOverviewPanel: React.FC<StudioOverviewPanelProps> = ({
@@ -104,10 +118,10 @@ export const StudioOverviewPanel: React.FC<StudioOverviewPanelProps> = ({
     const publishedWorks = works.filter((w) => w.published).length;
     const draftWorks = works.length - publishedWorks;
     const profileLinkWorks = works.filter(
-      (w) => w.category.trim().toUpperCase() !== 'UNIQO DINING'
+      (w) => normalizeProjectCategory(w.category) === 'PROFILE LINK'
     ).length;
     const diningWorks = works.filter(
-      (w) => w.category.trim().toUpperCase() === 'UNIQO DINING'
+      (w) => normalizeProjectCategory(w.category) === 'UNIQO DINING'
     ).length;
 
     const newRequests = requests.filter((r) => r.status === 'New').length;
@@ -273,24 +287,36 @@ export const StudioOverviewPanel: React.FC<StudioOverviewPanelProps> = ({
           </button>
         </div>
 
-        <div className="optical-glass-surface rounded-2xl p-5">
-          <p className="text-[12px] font-medium text-[#71717D]">Selected Works</p>
-          <p className="mt-2 font-display text-[28px] font-semibold tabular-nums text-[#111115]">
-            {loadingMetrics ? '—' : stats.publishedWorks}
-          </p>
-          <p className="mt-1 text-[12px] text-[#52525E] tabular-nums">
-            {loadingMetrics
-              ? 'Loading portfolio…'
-              : `${stats.profileLinkWorks} PROFILE LINK · ${stats.diningWorks} UNIQO DINING`}
-          </p>
-          <button
-            type="button"
-            onClick={() => onNavigateSection('works')}
-            className="mt-3 inline-flex items-center gap-1 text-[12px] font-medium text-[#111115] hover:underline"
-          >
-            <span>Manage Portfolio</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+        <div className="optical-glass-surface flex flex-col justify-between rounded-2xl p-5">
+          <div>
+            <p className="text-[12px] font-medium text-[#71717D]">Projects Portfolio</p>
+            <p className="mt-2 font-display text-[28px] font-semibold tabular-nums text-[#111115]">
+              {loadingMetrics ? '—' : stats.publishedWorks}
+            </p>
+            <p className="mt-1 text-[12px] text-[#52525E] tabular-nums">
+              {loadingMetrics
+                ? 'Loading portfolio…'
+                : `${stats.profileLinkWorks} Profile Link · ${stats.diningWorks} UNIQO Dining`}
+            </p>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigateSection('works-profile')}
+              className="inline-flex items-center gap-1 text-[12px] font-medium text-[#111115] hover:underline"
+            >
+              <span>Profile Link</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigateSection('works-dining')}
+              className="inline-flex items-center gap-1 text-[12px] font-medium text-[#111115] hover:underline"
+            >
+              <span>UNIQO Dining</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div className="optical-glass-surface rounded-2xl p-5">

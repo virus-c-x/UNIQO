@@ -1,5 +1,5 @@
 import {
-  PROJECT_CATEGORIES,
+  normalizeProjectCategory,
   type CustomerRequestRecord,
   type DesignEdition,
   type MediaAsset,
@@ -299,9 +299,7 @@ export interface UpsertSelectedWorkInput {
 
 export async function upsertSelectedWork(input: UpsertSelectedWorkInput): Promise<SelectedWork> {
   const supabase = requireClient();
-  const normalizedCategory: ProjectCategory = PROJECT_CATEGORIES.includes(input.category)
-    ? input.category
-    : 'PROFILE LINK';
+  const normalizedCategory: ProjectCategory = normalizeProjectCategory(input.category);
 
   const payload = {
     slug: input.slug.trim(),

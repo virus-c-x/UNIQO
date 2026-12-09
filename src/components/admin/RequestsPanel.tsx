@@ -7,7 +7,6 @@ import {
   updateCustomerRequestAdmin,
 } from '../../lib/adminApi';
 import { isSafeExternalUrl } from '../../lib/assets';
-import { downloadCsvFile } from '../../lib/csvExport';
 import type { CustomerRequestRecord, RequestStatus, RequestType } from '../../types/studio';
 import { AdminNoticeBanner, ConfirmDialog } from './AdminShared';
 
@@ -210,44 +209,6 @@ export const RequestsPanel: React.FC = () => {
     }
   };
 
-  const handleExportCsv = () => {
-    const rowsToExport =
-      selectedIds.length > 0 ? filtered.filter((r) => selectedIds.includes(r.id)) : filtered;
-    downloadCsvFile(
-      `uniqo-requests-${new Date().toISOString().slice(0, 10)}.csv`,
-      [
-        'Reference ID',
-        'Type',
-        'Division',
-        'Status',
-        'Client Name',
-        'Project / Venue',
-        'Contact Method',
-        'Contact Info',
-        'Country',
-        'Budget',
-        'Created At',
-      ],
-      rowsToExport.map((r) => [
-        r.referenceId,
-        r.requestType,
-        isDiningRequest(r) ? 'UNIQO DINING' : 'UNIQO Link-in-Bio',
-        r.status,
-        r.clientName,
-        r.websiteName || r.designName || r.subject || '',
-        r.contactMethod,
-        r.contactInfo,
-        r.country ?? '',
-        r.expectedBudget ?? '',
-        r.createdAt,
-      ])
-    );
-    setNotice({
-      type: 'success',
-      message: `Exported ${rowsToExport.length} request(s) to CSV.`,
-    });
-  };
-
   const activeReplyAction = activeRequest
     ? getSafeReplyAction(activeRequest.contactMethod, activeRequest.contactInfo)
     : null;
@@ -263,16 +224,6 @@ export const RequestsPanel: React.FC = () => {
             Private inbox for bespoke Link-in-Bio briefs, UNIQO DINING venue deployments, One-of-One purchases, and direct inquiries.
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={handleExportCsv}
-          disabled={filtered.length === 0}
-          className="optical-glass-button inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] disabled:opacity-50"
-        >
-          <Download className="h-4 w-4" aria-hidden="true" />
-          <span>Export CSV</span>
-        </button>
       </div>
 
       {notice && (

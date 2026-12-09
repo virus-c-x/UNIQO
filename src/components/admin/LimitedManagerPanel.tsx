@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Check, Copy, Download, Edit3, Lock, Plus, Search, Trash2, Unlock } from 'lucide-react';
+import { Check, Copy, Edit3, Lock, Plus, Search, Trash2, Unlock } from 'lucide-react';
 import {
   deleteLimitedDesignAdmin,
   fetchAllDesignsAdmin,
@@ -9,7 +9,6 @@ import {
 } from '../../lib/adminApi';
 import { formatPrice } from '../../lib/api';
 import { resolveAssetUrl } from '../../lib/assets';
-import { downloadCsvFile } from '../../lib/csvExport';
 import type { DesignEdition } from '../../types/studio';
 import { AdminNoticeBanner, ConfirmDialog, InlineMediaUploadButton } from './AdminShared';
 
@@ -242,29 +241,6 @@ export const LimitedManagerPanel: React.FC = () => {
     }
   };
 
-  const handleExportCsv = () => {
-    const rowsToExport =
-      selectedIds.length > 0 ? filtered.filter((d) => selectedIds.includes(d.id)) : filtered;
-    downloadCsvFile(
-      `uniqo-limited-editions-${new Date().toISOString().slice(0, 10)}.csv`,
-      ['Edition No.', 'Name', 'Slug', 'Category', 'Price (USD)', 'Status', 'Featured', 'Sold At'],
-      rowsToExport.map((d) => [
-        d.editionNumber,
-        d.name,
-        d.slug,
-        d.category,
-        d.price,
-        d.status,
-        d.featured ? 'Yes' : 'No',
-        d.soldAt ?? '',
-      ])
-    );
-    setNotice({
-      type: 'success',
-      message: `Exported ${rowsToExport.length} edition(s) to CSV.`,
-    });
-  };
-
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 border-b border-[#111115]/[0.07] pb-6 sm:flex-row sm:items-center sm:justify-between">
@@ -273,30 +249,18 @@ export const LimitedManagerPanel: React.FC = () => {
             Limited Editions Management
           </h2>
           <p className="mt-1 text-[14px] text-[#52525E]">
-            Add, duplicate, edit, retire, or export ready-made One-of-One Link-in-Bio &amp; digital profile editions.
+            Add, duplicate, edit, or retire ready-made One-of-One Link-in-Bio &amp; digital profile editions.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            disabled={filtered.length === 0}
-            className="optical-glass-button inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-[13px] font-medium text-[#111115] disabled:opacity-50"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Export CSV</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={openCreate}
-            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#27272F]"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Add Edition</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={openCreate}
+          className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111115] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#27272F]"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          <span>Add Edition</span>
+        </button>
       </div>
 
       {notice && (

@@ -28,6 +28,25 @@ export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
   'UNIQO DINING',
 ] as const;
 
+export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  'PROFILE LINK': 'Profile Link',
+  'UNIQO DINING': 'UNIQO Dining',
+};
+
+export function isAllowedProjectCategory(raw: string): boolean {
+  const normalized = raw.trim().toUpperCase().replace(/\s+/g, ' ');
+  return normalized === 'PROFILE LINK' || normalized === 'UNIQO DINING';
+}
+
+export function normalizeProjectCategory(raw: string): ProjectCategory {
+  const normalized = raw.trim().toUpperCase().replace(/\s+/g, ' ');
+  return normalized === 'UNIQO DINING' ? 'UNIQO DINING' : 'PROFILE LINK';
+}
+
+export function getProjectCategoryLabel(raw: string): string {
+  return PROJECT_CATEGORY_LABELS[normalizeProjectCategory(raw)];
+}
+
 export interface SelectedWork {
   id: string;
   slug: string;

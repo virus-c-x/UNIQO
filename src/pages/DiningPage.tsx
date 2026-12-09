@@ -6,7 +6,7 @@ import { fetchSelectedWorks } from '../lib/api';
 import { getWebpVariant, resolveAssetUrl } from '../lib/assets';
 import { Link } from '../lib/router';
 import { useSettings } from '../lib/settingsContext';
-import type { SelectedWork } from '../types/studio';
+import { normalizeProjectCategory, type SelectedWork } from '../types/studio';
 
 export const DiningPage: React.FC = () => {
   const { settings } = useSettings();
@@ -47,7 +47,7 @@ export const DiningPage: React.FC = () => {
   }, []);
 
   const diningProjects = useMemo(
-    () => works.filter((w) => w.category.trim().toUpperCase() === 'UNIQO DINING'),
+    () => works.filter((w) => normalizeProjectCategory(w.category) === 'UNIQO DINING'),
     [works]
   );
 
